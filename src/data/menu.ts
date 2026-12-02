@@ -13,11 +13,12 @@ export type MenuSection = {
   href?: string;
 };
 
-// Order as drawn in the menu mockup — independent of the page order.
+// The page's sections in its order. The cases are off the home page for now
+// (app/page.tsx), and Work with them; the clips, once Random, are the
+// Playground.
 export const menuSections: MenuSection[] = [
-  { label: 'Work', id: 'works' },
   { label: 'Awards', id: 'awards' },
-  { label: 'Random', id: 'random' },
+  { label: 'Playground', id: 'playground' },
   // The CV is a PDF, opened in a new tab.
   { label: 'CV', id: 'cv', href: '/Timur-Nishanov-CV.pdf' },
 ];

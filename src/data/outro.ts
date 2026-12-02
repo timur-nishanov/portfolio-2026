@@ -1,18 +1,17 @@
 import { menuLinks, type MenuLink } from './menu';
 import { site } from './site';
 
-// The last words on the home page (Outro), set line by line as the about
-// block's are (about.ts): the words in two and the address under them, the
-// P.S. in two under its mark, which has a line of its own. A line that has
-// to wrap (a narrow phone) wraps evenly, and a no-break space keeps "my head"
-// together. The balls with the links fall in round them.
-export const outroText: string[] = ['Open to remote', 'work, part-time or just a chat.', site.email];
-// The head on the first screen: thrown at the walls, it now and then says
-// "khm" (impactSound).
-export const outroPostscript: string[] = [
-  'P.S.',
-  'You can throw my\u00a0head around up top.',
-  'It grumbles, but it’s used to it.',
+// The last words on the home page (Outro): one paragraph, set line by line
+// as the about block's is (about.ts), each line ending where a phrase does,
+// the middle one the longest: a thank-you, the head on the first screen
+// (thrown at the walls, it now and then says "khm", impactSound), and the
+// address last, with nothing after it to copy by mistake. The middle line is
+// too long for a phone 360px wide or less: no-break spaces leave it one place
+// to break there, after "up", so it never splits "my head around".
+export const outroText: string[] = [
+  'Thanks for scrolling all the way down.',
+  'You\u00a0can\u00a0go\u00a0back\u00a0up and\u00a0throw\u00a0my\u00a0head\u00a0around,',
+  `or say hi at ${site.email}`,
 ];
 
 // The balls: the menu's links (menu.ts) and Spotify, the mail last, as

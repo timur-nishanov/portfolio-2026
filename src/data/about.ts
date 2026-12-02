@@ -1,5 +1,5 @@
-// The "about me" block after the cases (AboutAwards): three paragraphs, then the
-// award diplomas coming up over them one by one.
+// The "about me" block after the first screen (AboutAwards): three
+// paragraphs, then the award diplomas in a row under them.
 
 // A line of a paragraph: plain text, or a link (shown grey, like the case
 // subtitles).
@@ -58,13 +58,12 @@ export type AwardPoster = {
   width: number;
   height: number;
   alt: string;
-  /** Tilt (deg) and sideways nudge (px) in the stack. Fixed, not random: the
-   *  server and the browser must render the same values. */
+  /** Tilt (deg) in the row. Fixed, not random: the server and the browser
+   *  must render the same values. */
   tilt: number;
-  nudge: number;
 };
 
-// Stack order, bottom to top: Awwwards first.
+// The row, left to right: Awwwards first.
 export const awardPosters: AwardPoster[] = [
   {
     id: 'awwwards-sotd',
@@ -73,7 +72,6 @@ export const awardPosters: AwardPoster[] = [
     height: 966,
     alt: 'Awwwards Site of the Day, July 25, 2026',
     tilt: -2,
-    nudge: -10,
   },
   {
     id: 'fwa-otd',
@@ -82,7 +80,6 @@ export const awardPosters: AwardPoster[] = [
     height: 1030,
     alt: 'FWA of the Day, August 30, 2026',
     tilt: 1.5,
-    nudge: 9,
   },
   {
     id: 'cssda-wotd',
@@ -91,6 +88,5 @@ export const awardPosters: AwardPoster[] = [
     height: 1028,
     alt: 'CSS Design Awards Website of the Day, June 17, 2026',
     tilt: -1,
-    nudge: -6,
   },
 ];

@@ -1,7 +1,7 @@
 'use client';
 
 import { Fragment, useEffect, useRef, useState } from 'react';
-import { outroLinks, outroPostscript, outroText } from '@/data/outro';
+import { outroLinks, outroText } from '@/data/outro';
 import { copyText } from '@/lib/clipboard';
 import { createGlass, type GlassView } from '@/lib/glassSpheres';
 import { clamp, lerp } from '@/lib/lerp';
@@ -207,6 +207,10 @@ function Balls() {
     // motion), the size comes down a pixel at a time until the heap they
     // would make stands clear of the last line: rows of as many as fit, each
     // nested into the one below (laid flat, with gaps, as rest() lays them).
+    // Two to a row (a phone held upright) they don't nest: a ball wedged
+    // against a wall sits straight on the one under it, a whole ball higher,
+    // and on a short screen the heap came up over the words' last line (the
+    // address). There each row is counted a whole ball tall.
     const fit = () => {
       const section = stage.parentElement;
       if (!section) return;
@@ -222,8 +226,10 @@ function Balls() {
       const room = stage.clientHeight - words - CLEARANCE;
       const tall = (d: number) => {
         const gap = reduced ? REST_GAP : 0;
-        const rows = Math.ceil(els.length / Math.max(1, Math.floor((w + gap) / (d + gap))));
-        return reduced ? rows * d + (rows - 1) * gap : d * (1 + ((rows - 1) * Math.sqrt(3)) / 2);
+        const perRow = Math.max(1, Math.floor((w + gap) / (d + gap)));
+        const rows = Math.ceil(els.length / perRow);
+        if (reduced) return rows * d + (rows - 1) * gap;
+        return d * (1 + (rows - 1) * (perRow <= 2 ? 1 : Math.sqrt(3) / 2));
       };
       let d = Math.floor(els[0].offsetWidth);
       while (d > MIN_BALL && tall(d) > room) d--;
@@ -770,7 +776,6 @@ export function Outro() {
         Contact
       </h2>
       <Lines lines={outroText} className="outro__text" />
-      <Lines lines={outroPostscript} className="outro__text outro__ps" />
       <Balls />
     </section>
   );

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Analytics } from '@vercel/analytics/next';
 import { inter, interItalic } from './fonts';
 import { site } from '@/data/site';
 import { menuLinks } from '@/data/menu';
@@ -15,13 +16,14 @@ export const metadata: Metadata = {
   // apple-icon.png): the still head, lit as the page lights it.
 };
 
-// Who the site is about, for search engines: the name, the role, the city,
-// and the same profiles the menu links to.
+// Who the site is about, for search engines: the name, the role and where,
+// the city, and the same profiles the menu links to.
 const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: site.name,
   jobTitle: 'Senior Product Designer',
+  worksFor: { '@type': 'Organization', name: 'Higgsfield AI', url: 'https://higgsfield.ai' },
   url: site.url,
   address: { '@type': 'PostalAddress', addressLocality: 'Bangkok', addressCountry: 'TH' },
   sameAs: menuLinks.flatMap((l) => (l.kind === 'external' ? [l.href] : [])),
@@ -36,6 +38,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <PillGlassFilter id="lg-disc" width={20} height={20} scale={0.42} />
         {children}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
+        {/* Visits, counted by Vercel Web Analytics: every page, the cases
+            shared by link alone included. No cookies. Its script comes from
+            this site's own address (/_vercel/insights), which answers only
+            once Web Analytics is switched on for the project in Vercel and
+            the site deployed again; until then the script is a 404 and
+            nothing is counted. */}
+        <Analytics />
       </body>
     </html>
   );
