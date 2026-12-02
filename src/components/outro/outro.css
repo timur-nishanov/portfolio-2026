@@ -17,8 +17,8 @@
   padding: 96px 16px;
 }
 
-/* The about block's text (about.css): SF Pro 20 / 132%, centred, a line to
-   a line. */
+/* The about block's text (about.css): SF Pro 20 / 132%, centred, one
+   paragraph, its lines evened out by the browser. */
 .outro__text {
   max-width: 560px;
   margin: 0;
@@ -33,10 +33,6 @@
 .outro__text > span {
   display: block;
   text-wrap: balance;
-}
-/* The P.S., a paragraph's space after the words, as the about block's are. */
-.outro__ps {
-  margin-top: 1.5em;
 }
 
 /* --- the balls -------------------------------------------------------------- */
