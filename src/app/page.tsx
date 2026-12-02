@@ -1,25 +1,25 @@
 import { SiteHeader } from '@/components/header/SiteHeader';
 import { Hero } from '@/components/hero/Hero';
-import { CaseShowcase } from '@/components/showcase/CaseShowcase';
 import { AboutAwards } from '@/components/about/AboutAwards';
 import { RandomCollage } from '@/components/random/RandomCollage';
 import { Outro } from '@/components/outro/Outro';
-import { CaseLayer } from '@/components/case/CaseLayer';
 import { SmoothScrollProvider } from '@/components/providers/SmoothScrollProvider';
 
+// The home page, one column after olliewagner.com: the head, the words and
+// the awards, the clips, and the last word with the balls. The cases are off
+// it for now; their pages stay where they were (app/cases), and their cards
+// with the layer that opened them over this page (showcase/CaseShowcase,
+// case/CaseLayer) can come back as they were.
 export default function Home() {
   return (
     <SmoothScrollProvider>
       <SiteHeader />
       <main>
         <Hero />
-        <CaseShowcase />
         <AboutAwards />
         <RandomCollage />
         <Outro />
       </main>
-      {/* A case opens over the page, out of its card. */}
-      <CaseLayer />
     </SmoothScrollProvider>
   );
 }

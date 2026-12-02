@@ -9,8 +9,8 @@ export function Hero() {
       aria-labelledby="hero-heading"
       // Exactly one screen: this box is the head's stage, so it spans the
       // viewport up to the scrollbar and the head can reach every edge; the
-      // cases follow below it. Divided by the zoom like every full-viewport
-      // length.
+      // words and the awards follow below it. Divided by the zoom like every
+      // full-viewport length.
       className="relative h-[calc(100svh/var(--site-zoom))] w-full overflow-hidden"
     >
       {/* The head's picture goes on the wire with the page, not after it:
