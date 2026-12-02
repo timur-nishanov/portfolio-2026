@@ -1,6 +1,8 @@
 /* ===========================================================================
-   Random (RandomCollage), after the work list on rsquare.work: big clips that
-   lean left and right of centre down the page, each titled underneath.
+   The Playground (RandomCollage; it was Random): big clips one under another
+   down the middle of the page, as the work on olliewagner.com, each titled
+   underneath. They used to lean left and right of centre in a zigzag out to
+   the page's edges.
    =========================================================================== */
 
 .rc {
@@ -15,37 +17,23 @@
 }
 .rc__item {
   width: var(--clip-w);
-  margin-left: var(--gutter);
-}
-.rc__item[data-side='right'] {
-  margin-left: 26vw;
+  margin-right: auto;
+  margin-left: auto;
 }
 /* An upright clip: narrow enough to fit the screen's height (4:5 at most
-   88% of it), and set in from the edge, between the wide ones. */
+   88% of it). */
 .rc__item[data-shape='upright'] {
   width: min(36vw, 70svh);
-}
-.rc__item[data-shape='upright'][data-side='left'] {
-  margin-left: 14vw;
-}
-.rc__item[data-shape='upright'][data-side='right'] {
-  margin-right: 14vw;
-  margin-left: auto;
 }
 .rc__item + .rc__item {
   margin-top: clamp(140px, 15vw, 260px);
 }
 /* A clip set smaller (randomCollage.ts), as its source is: at the others'
    size it came out soft, at three quarters of it lost. About six sevenths of
-   theirs, a wide one's outer edge where theirs is. A phone shows every clip
-   the full width (below). */
+   theirs. A phone shows every clip the full width (below). */
 @media (min-width: 900px) {
   .rc__item[data-size='small'] {
-    --small-w: min(54vw, 1010px);
-    width: var(--small-w);
-  }
-  .rc__item[data-shape='wide'][data-size='small'][data-side='right'] {
-    margin-left: calc(26vw + var(--clip-w) - var(--small-w));
+    width: min(54vw, 1010px);
   }
   .rc__item[data-shape='upright'][data-size='small'] {
     width: min(31vw, 60svh);
@@ -54,9 +42,10 @@
 
 /* The clip and its title; drifts against the page on scroll: from
    --drift screens above its place as it comes in at the bottom to as far
-   below as it leaves at the top, so it moves a touch slower than the page. Tied to the scroll by the browser where it
-   can (it then runs with the scroll on the compositor, so a phone's native
-   scroll never leaves it behind); elsewhere RandomCollage drives it. */
+   below as it leaves at the top, so it moves a touch slower than the page.
+   Tied to the scroll by the browser where it can (it then runs with the
+   scroll on the compositor, so a phone's native scroll never leaves it
+   behind); elsewhere RandomCollage drives it. */
 .rc__item {
   --drift: 0.035;
 }
@@ -87,13 +76,12 @@
   }
 }
 /* The clip's own shape (--ar, RandomCollage); on a phone, a shape set for
-   it there (--ar-phone, below). A poster's is the stage it lies on. */
+   it there (--ar-phone, below). */
 .rc__media {
   position: relative;
   aspect-ratio: var(--ar);
 }
-.rc__video,
-.rc__image {
+.rc__video {
   display: block;
   width: 100%;
   height: 100%;
@@ -101,24 +89,10 @@
   /* The case cards' grey (.cs-card), the colour the clips' own backgrounds
      are in, so a clip still loading is the same box. */
   background: #e6e6e7;
-}
-.rc__video {
   object-fit: cover;
 }
-/* A poster lies on that grey as a device does, its own corners square: the
-   image's box is the stage (4:5, RandomCollage), its padding the grey round
-   the poster, and the poster is drawn whole in what is left. The padding
-   goes by the width: 25% of it top and bottom is a fifth of a 4:5 stage's
-   height, so the poster stands three fifths of it tall, centred, and about
-   as wide a share of it as a phone takes of its own (53%), with much the
-   same grey all round. At four fifths it filled the stage. */
-.rc__image {
-  box-sizing: border-box;
-  padding: 25% 10%;
-  object-fit: contain;
-}
 
-/* The case cards' title style: SF Pro 20 / 132%. */
+/* The case cards' title style: SF Pro 20 / 132%, centred under the clip. */
 .rc__title {
   margin: 16px 0 0;
   font-family: var(--font-sf);
@@ -127,23 +101,21 @@
   line-height: 1.32;
   letter-spacing: 0;
   color: var(--ink-strong, #08080a);
+  text-align: center;
   text-wrap: balance;
 }
 
 /* --- phones ---------------------------------------------------------------- */
-/* No zigzag here: the clips follow one another, each the full width between
-   the case cards' margins, with their corners, and none drifts (here or in
-   RandomCollage's fallback), so they read as a list of cards. */
+/* The clips follow one another, each the full width between the case cards'
+   margins, with their corners, and none drifts (here or in RandomCollage's
+   fallback), so they read as a list of cards. */
 @media (max-width: 899px) {
   .rc {
     --gutter: 12px;
     padding: 96px 0 120px;
   }
   .rc__item,
-  .rc__item[data-side='right'],
-  .rc__item[data-shape='upright'],
-  .rc__item[data-shape='upright'][data-side='left'],
-  .rc__item[data-shape='upright'][data-side='right'] {
+  .rc__item[data-shape='upright'] {
     width: auto;
     margin-right: var(--gutter);
     margin-left: var(--gutter);
@@ -170,8 +142,7 @@
   .rc__media {
     aspect-ratio: var(--ar-phone, var(--ar));
   }
-  .rc__video,
-  .rc__image {
+  .rc__video {
     border-radius: 10px;
   }
 }

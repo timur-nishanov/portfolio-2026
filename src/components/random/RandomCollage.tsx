@@ -41,18 +41,14 @@ function Clip({ video }: { video: CollageVideo }) {
 // numbers are in random-collage.css (--drift).
 const DRIFT = { wide: 0.035, upright: 0.075 };
 
-/** The stage a poster lies on: the upright clips' shape, so it stands among
-    them as one of them (random-collage.css lays the poster in it). */
-const STILL_STAGE = '4 / 5';
-
 /**
- * Random (#random, the menu's "Random"), after the work list on rsquare.work:
- * one big clip per project, or a poster on a stage as theirs, leaning left
- * or right of centre, with the title under it in the case cards' style. As
- * the side card in glossar.app's "Seamless fluency", each card moves a touch
- * slower than the page while it crosses the screen, by its own amount, so
- * they read as layers; the clips themselves stay whole. Nothing moves under
- * reduced motion.
+ * The Playground (#playground, the menu's "Playground"; it was Random): one
+ * big clip per project, one under another down the middle of the page, as
+ * the work on olliewagner.com, with the title centred under it in the case
+ * cards' style. As the side card in glossar.app's "Seamless fluency", each
+ * card moves a touch slower than the page while it crosses the screen, by
+ * its own amount, so they read as layers; the clips themselves stay whole.
+ * Nothing moves under reduced motion.
  */
 export function RandomCollage() {
   const ref = useRef<HTMLElement>(null);
@@ -127,60 +123,35 @@ export function RandomCollage() {
   }, []);
 
   return (
-    <section ref={ref} id="random" aria-labelledby="random-heading" className="rc">
-      <h2 id="random-heading" className="sr-only">
-        Random
+    <section ref={ref} id="playground" aria-labelledby="playground-heading" className="rc">
+      <h2 id="playground-heading" className="sr-only">
+        Playground
       </h2>
       <ul className="rc__list">
-        {collage.map((item) => {
-          // A clip's box is its own shape (on a phone perhaps one set for it
-          // there); a poster's, the stage it lies on.
-          const box =
-            'video' in item
-              ? {
-                  ar: `${item.video.width} / ${item.video.height}`,
-                  upright: item.video.height > item.video.width,
-                  phone: item.video.phoneAspect,
+        {collage.map(({ id, title, small, video }) => (
+          <li
+            key={id}
+            className="rc__item"
+            data-shape={video.height > video.width ? 'upright' : 'wide'}
+            data-size={small ? 'small' : undefined}
+          >
+            <div className="rc__card">
+              <div
+                className="rc__media"
+                // The clip's own shape; on a phone perhaps one set for it there.
+                style={
+                  {
+                    '--ar': `${video.width} / ${video.height}`,
+                    '--ar-phone': video.phoneAspect,
+                  } as React.CSSProperties
                 }
-              : { ar: STILL_STAGE, upright: true };
-          return (
-            <li
-              key={item.id}
-              className="rc__item"
-              data-side={item.side}
-              data-shape={box.upright ? 'upright' : 'wide'}
-              data-size={item.small ? 'small' : undefined}
-            >
-              <div className="rc__card">
-                <div
-                  className="rc__media"
-                  style={
-                    {
-                      '--ar': box.ar,
-                      '--ar-phone': box.phone,
-                    } as React.CSSProperties
-                  }
-                >
-                  {'video' in item ? (
-                    <Clip video={item.video} />
-                  ) : (
-                    // eslint-disable-next-line @next/next/no-img-element -- a static export: next/image adds nothing here
-                    <img
-                      className="rc__image"
-                      src={item.image.src}
-                      alt={item.image.alt}
-                      width={item.image.width}
-                      height={item.image.height}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  )}
-                </div>
-                <h3 className="rc__title">{item.title}</h3>
+              >
+                <Clip video={video} />
               </div>
-            </li>
-          );
-        })}
+              <h3 className="rc__title">{title}</h3>
+            </div>
+          </li>
+        ))}
       </ul>
     </section>
   );
