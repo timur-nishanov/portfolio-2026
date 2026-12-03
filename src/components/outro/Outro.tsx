@@ -1,7 +1,7 @@
 'use client';
 
 import { Fragment, useEffect, useRef, useState } from 'react';
-import { outroLinks, outroText } from '@/data/outro';
+import { outroLinks, outroText, type OutroPart } from '@/data/outro';
 import { copyText } from '@/lib/clipboard';
 import { createGlass, type GlassView } from '@/lib/glassSpheres';
 import { clamp, lerp } from '@/lib/lerp';
@@ -108,13 +108,23 @@ type Body = {
 
 /** Lines set one under another (outro.ts), a space between them for
     whatever reads them as text. */
-function Lines({ lines, className }: { lines: string[]; className: string }) {
+function Lines({ lines, className }: { lines: OutroPart[][]; className: string }) {
   return (
     <p className={className}>
       {lines.map((line, i) => (
-        <Fragment key={line}>
+        <Fragment key={i}>
           {i > 0 && ' '}
-          <span>{line}</span>
+          <span>
+            {line.map((part, j) =>
+              typeof part === 'string' ? (
+                <Fragment key={j}>{part}</Fragment>
+              ) : (
+                <span key={j} className="outro__quiet">
+                  {part.quiet}
+                </span>
+              ),
+            )}
+          </span>
         </Fragment>
       ))}
     </p>
@@ -132,29 +142,30 @@ function paintWords(ctx: CanvasRenderingContext2D, stage: HTMLElement) {
   for (const span of section.querySelectorAll<HTMLElement>('.outro__text > span')) {
     const cs = getComputedStyle(span);
     ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-    ctx.fillStyle = cs.color;
     ctx.textBaseline = 'alphabetic';
-    // Its words, from each of its parts, gathered into the lines they were
-    // set on.
-    const lines: { text: string; left: number; top: number }[] = [];
+    // Its words, from each of its parts, gathered into runs on the lines
+    // they were set on, a run to a colour (the address is grey).
+    const runs: { text: string; left: number; top: number; color: string }[] = [];
     const walk = document.createTreeWalker(span, NodeFilter.SHOW_TEXT);
     for (let node = walk.nextNode(); node; node = walk.nextNode()) {
+      const color = node.parentElement ? getComputedStyle(node.parentElement).color : cs.color;
       let at = 0;
       for (const word of (node.textContent ?? '').split(' ')) {
         if (word) {
           range.setStart(node, at);
           range.setEnd(node, at + word.length);
           const r = range.getBoundingClientRect();
-          const last = lines[lines.length - 1];
-          if (last && Math.abs(r.top - last.top) < 4) last.text += ` ${word}`;
-          else lines.push({ text: word, left: r.left, top: r.top });
+          const last = runs[runs.length - 1];
+          if (last && last.color === color && Math.abs(r.top - last.top) < 4) last.text += ` ${word}`;
+          else runs.push({ text: word, left: r.left, top: r.top, color });
         }
         at += word.length + 1;
       }
     }
-    for (const l of lines) {
-      const ascent = ctx.measureText(l.text).fontBoundingBoxAscent;
-      ctx.fillText(l.text, (l.left - box.left) / z, (l.top - box.top) / z + ascent);
+    for (const run of runs) {
+      ctx.fillStyle = run.color;
+      const ascent = ctx.measureText(run.text).fontBoundingBoxAscent;
+      ctx.fillText(run.text, (run.left - box.left) / z, (run.top - box.top) / z + ascent);
     }
   }
 }

@@ -22,9 +22,11 @@ const artemSite: AboutLine = { text: 'artemartemartem.com', href: 'https://artem
 // each other, which read as a block, or a long line next to one half its
 // length, which read as verse and left words hanging. The list of what goes
 // into the work (research, prototypes, front ends, 3D, motion) is gone: the
-// first screen says "who builds in code", and Random shows the rest. At a
-// phone's 15px every line fits as it is, the longest 292px (a 320px phone's
-// column is 296).
+// Playground shows it. At a phone's 15px every line fits as it is, the
+// longest 292px (a 320px phone's column is 296).
+//
+// No full stop ends a paragraph: at the end of a short paragraph set on its
+// own it read as filler. Full stops inside a paragraph stay.
 export const aboutText: AboutParagraph[] = [
   {
     lines: [
@@ -33,19 +35,19 @@ export const aboutText: AboutParagraph[] = [
       // line wraps (a narrow phone): the browser would break after it, and
       // the face has no non-breaking hyphen.
       'and e-\u2060commerce. I like messy flows',
-      'and making them look good.',
+      'and making them look good',
     ],
   },
   {
     // The turn, on its second line.
-    lines: ['I care about systems,', 'but I still prefer a bit more craft.'],
+    lines: ['I care about systems,', 'but I still prefer a bit more craft'],
   },
   {
     // The site and whom for, the awards, the address under them.
     lines: [
       'I designed a site for film director',
       'Artem\u00a0Shcherbakov. It got Site\u00a0of\u00a0the\u00a0Day',
-      'on Awwwards, FWA and CSSDA.',
+      'on Awwwards, FWA and CSSDA',
       artemSite,
     ],
   },
