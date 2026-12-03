@@ -30,13 +30,12 @@ function Lines({ lines, className }: { lines: AboutLine[]; className?: string })
 /**
  * About me, and the award diplomas under it (#awards, the menu's "Awards"):
  * the words in the middle of the column, and the three diplomas below them
- * one after another, each a little to one side of the one before and laid
- * partly over it, as papers dealt onto a pile. Everything scrolls with the
- * page; each diploma only slides up a little faster than it as it comes on
- * screen, onto the one before (about.css). This was a sticky stage three
- * screens tall, the words held and fading under the top while the diplomas
- * glided up over them into thin slivers: the page seemed to stick, and the
- * layers read as clutter.
+ * dealt one after another onto a pile, each landing right over the one
+ * before. Everything scrolls with the page; the diplomas only slide up
+ * faster than it, each on its own stretch of the scroll (about.css). This
+ * was a sticky stage three screens tall, the words held and fading under
+ * the top while the diplomas glided up over them into thin slivers: the
+ * page seemed to stick, and the layers read as clutter.
  */
 export function AboutAwards() {
   return (
