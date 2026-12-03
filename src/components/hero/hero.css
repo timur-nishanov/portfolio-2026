@@ -1,0 +1,19 @@
+/* The tagline at the first screen's foot (HeroTagline) fades out over the
+   first quarter of a screen's scroll, so it is gone before the about words
+   come on screen (about.css: they start two fifths of a screen lower). Set
+   alike, the two on screen at once read as one text. Tied to the scroll by
+   the browser, on the compositor; where it can't, HeroTagline does the same
+   from the scroll. Only the opacity changes, nothing moves, so it runs with
+   motion reduced too. */
+@keyframes hero-tagline-out {
+  to {
+    opacity: 0;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  .hero-tagline {
+    animation: hero-tagline-out linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 4svh 26svh;
+  }
+}
