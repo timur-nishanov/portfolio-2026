@@ -30,10 +30,10 @@ export type CollageItem = {
 // Zaryad's two map flows, Chums' welcome, Cedro's streak, the third Kritika
 // clip). Nine are left, wide and upright strictly in turn, five wide to four
 // upright, so no two of a shape follow each other down the column: the
-// Dynamic Island concept second, as chosen, the design battle fourth, a
+// design battle second, as chosen, the Dynamic Island concept fourth, a
 // wide one between them (Artem's site, the site the awards above are for),
-// and the 3D loop last. The two filmed ones (Kritika, the design battle),
-// the two Kritika clips and the two iMacs (Stepicon, Moneta) stand apart.
+// and the 3D loop last. The two Kritika clips and the two iMacs (Stepicon,
+// Moneta) stand apart.
 //
 // The filmed ones (the app in hand) and the 3D loop aside, every clip is a
 // render on a plain background, a warm grey with a vignette or white; those
@@ -56,14 +56,15 @@ export const collage: CollageItem[] = [
     },
   },
   {
-    id: 'island-drop',
-    title: 'Dynamic Island concept',
+    id: 'design-battle',
+    title: 'Design battle app',
+    small: true,
     video: {
-      src: '/random/island-drop.mp4', // islanddrop_v20_static_grey_x.mp4 as it came, on the cards' grey, 1080×1350 (4:5), 60fps, no audio
-      poster: '/random/island-drop.webp',
-      width: 1080,
-      height: 1350,
-      alt: 'An iPhone home screen: a screenshot of the Wabi app is flung up into the Dynamic Island, which opens into a glowing card with the app’s name and a Get button; the app downloads in the island and its icon lands on the home screen',
+      src: '/random/design-battle.mp4', // IMG_8333.MOV, 848×848 cut to 678×848 (4:5) round the phone, 25fps, no audio
+      poster: '/random/design-battle.webp',
+      width: 678,
+      height: 848,
+      alt: 'A phone on a wooden table: the semifinals of a design battle, a countdown to the final, a live duel at 128 votes and its brief; then “who wins?”, two onboarding screens swiped between, and a vote',
     },
   },
   {
@@ -78,15 +79,14 @@ export const collage: CollageItem[] = [
     },
   },
   {
-    id: 'design-battle',
-    title: 'Design battle app',
-    small: true,
+    id: 'island-drop',
+    title: 'Dynamic Island concept',
     video: {
-      src: '/random/design-battle.mp4', // IMG_8333.MOV, 848×848 cut to 678×848 (4:5) round the phone, 25fps, no audio
-      poster: '/random/design-battle.webp',
-      width: 678,
-      height: 848,
-      alt: 'A phone on a wooden table: the semifinals of a design battle, a countdown to the final, a live duel at 128 votes and its brief; then “who wins?”, two onboarding screens swiped between, and a vote',
+      src: '/random/island-drop.mp4', // islanddrop_v20_static_grey_x.mp4 as it came, on the cards' grey, 1080×1350 (4:5), 60fps, no audio
+      poster: '/random/island-drop.webp',
+      width: 1080,
+      height: 1350,
+      alt: 'An iPhone home screen: a screenshot of the Wabi app is flung up into the Dynamic Island, which opens into a glowing card with the app’s name and a Get button; the app downloads in the island and its icon lands on the home screen',
     },
   },
   {
