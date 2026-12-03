@@ -1,11 +1,11 @@
 /* ===========================================================================
    About me + the award diplomas (AboutAwards): the words in the middle of
-   the column, and the three diplomas under them dealt one after another
-   onto a pile as the page scrolls, each landing right over the one before.
-   All in the page's own scroll. It was a sticky stage three screens tall
-   that held the words, crawling up and fading under the top, while the
-   diplomas glided up over them into a fan of thin slivers: the page seemed
-   to stick, and the layers read as clutter.
+   the column, and the three diplomas under them one after another, each
+   laid over the one before and riding further onto it as the page scrolls.
+   All in the page's own scroll, with nothing held. It was a sticky stage
+   three screens tall that held the words, crawling up and fading under the
+   top, while the diplomas glided up over them into a fan of thin slivers:
+   the page seemed to stick, and the layers read as clutter.
    =========================================================================== */
 
 /* The words start two fifths of a screen under the first screen's edge.
@@ -13,9 +13,15 @@
    centred), and at 180px apart the two read as one text running on. Now,
    with the words in the middle of the screen, the tagline is out of it, and
    in between they stand nearly half a screen apart. Divided by the zoom like
-   every full-viewport length. */
+   every full-viewport length.
+
+   Under the diplomas, at least a seventh of the screen: the last two come
+   in below their places (the ride, further down), and on a tall screen the
+   next block's first clip comes on screen while they are still well below
+   them. With the fixed space alone the third came within 19px of the clip
+   on a tablet held upright. */
 .aw {
-  padding: calc(42svh / var(--site-zoom, 1)) 20px clamp(104px, 10vw, 168px);
+  padding: calc(42svh / var(--site-zoom, 1)) 20px max(clamp(104px, 10vw, 168px), calc(14svh / var(--site-zoom, 1)));
 }
 
 /* --- the text ------------------------------------------------------------- */
@@ -69,41 +75,39 @@
 }
 
 /* --- the diplomas --------------------------------------------------------- */
-/* A pile: the three in one place, each a touch to one side of the one under
-   it and tilted a little, so the edges of the ones below show, with a soft
-   shadow under each: the FWA's own white would otherwise melt into the page,
-   and the one on top needs an edge. --W is a diploma's width, --H the
-   tallest one's height (the FWA's, 1030 by 728), the pile's own. */
+/* One under another down the middle, each a little to one side of the one
+   before and tilted a touch, and laid over its lower part (the later one on
+   top), with a soft shadow under each: the FWA's own white would otherwise
+   melt into the page, and the one on top needs an edge. --W is a diploma's
+   width; each lies over the one before by half of it. */
 .aw {
   --W: min(380px, 30vw, 52svh);
-  --H: calc(var(--W) * 1.415);
-}
-.aw__deal {
-  margin-top: clamp(64px, 7vw, 112px);
 }
 .aw__stack {
-  display: grid;
-  justify-items: center;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  margin: 0;
+  margin: clamp(64px, 7vw, 112px) 0 0;
   padding: 0;
   list-style: none;
 }
 .aw__poster {
   --x: 0%;
-  grid-area: 1 / 1;
   width: var(--W);
   rotate: var(--tilt);
   translate: var(--x) 0;
 }
 .aw__poster:nth-child(1) {
-  --x: -6%;
+  --x: -16%;
 }
 .aw__poster:nth-child(2) {
-  --x: 5%;
+  --x: 14%;
 }
 .aw__poster:nth-child(3) {
-  --x: -1%;
+  --x: -4%;
+}
+.aw__poster + .aw__poster {
+  margin-top: calc(var(--W) * -0.5);
 }
 .aw__poster img {
   display: block;
@@ -114,24 +118,30 @@
     0 1px 2px rgba(8, 8, 10, 0.06),
     0 14px 36px -10px rgba(8, 8, 10, 0.24);
 }
-/* Dealt one at a time, with time to see each. The pile comes up with the
-   page, the first diploma rising onto its place a little faster, and holds
-   in the middle of the screen while the page scrolls on a screen and a half
-   (--pin): the track round it is that much taller than the pile, and the
-   pile sticks inside it. Meanwhile the second comes up from the screen's
-   foot and lands right over the first, then the third over the second, each
-   on its own third of the hold, with the one before left alone in between,
-   and the whole pile is left a moment at the end before it goes on up with
-   the page. All of it by the track's place on the screen (a view timeline),
-   the offsets in px from where the track comes on screen: --S is the scroll
-   from there to the pile taking hold. Dealt over the pile's way across the
-   screen without a hold, each came over the one before too soon to be seen.
-   On the compositor, in step with the scroll. Where the browser can't tie
-   an animation to the scroll, or motion is to be reduced, nothing holds and
-   the pile simply lies there. */
-@keyframes aw-deal {
+/* They ride onto each other as the page scrolls, all three at once and all
+   the way: every one moves up with the page, the second a little faster
+   than the first and the third faster again, so each keeps sliding further
+   over the one before, from half its width at the screen's foot to a whole
+   width by the time they leave at its top. Nothing is held and none waits:
+   one clock for the three, the stack's own way across the screen (its view
+   timeline), a straight line from end to end. On the compositor, in step
+   with the scroll.
+
+   The stack's box is the three as they end, close together; they start
+   below their places in it (--ride), the cascade above, so the room they
+   close up is under them as they come in, not left empty under them once
+   they have gone by. Where the browser can't tie an animation to the
+   scroll, or motion is to be reduced, they lie as the cascade above.
+
+   Two things this was before. Dealt onto one pile as it crossed the screen,
+   each covered the one before too soon to be seen. Then the pile held in
+   the middle of the screen and each was dealt from the screen's foot in its
+   turn: they moved one at a time, the rest standing, and on an iPhone,
+   whose screen is taller than its small viewport (svh), the one waiting at
+   the "foot" showed there, cut off from the pile. */
+@keyframes aw-ride {
   from {
-    translate: var(--x) var(--rise);
+    translate: var(--x) var(--ride);
   }
   to {
     translate: var(--x) 0;
@@ -139,32 +149,20 @@
 }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .aw__deal {
-      --pin: 140svh;
-      --S: calc((100svh + var(--H)) / 2);
-      height: calc(var(--H) + var(--pin));
-      view-timeline: --aw-pile block;
-    }
     .aw__stack {
-      position: sticky;
-      top: calc((100svh - var(--H)) / 2);
+      view-timeline: --aw-stack block;
     }
-    .aw__poster {
-      animation: aw-deal linear both;
-      animation-timeline: --aw-pile;
+    .aw__poster + .aw__poster {
+      margin-top: calc(var(--W) * -1);
+      animation: aw-ride linear both;
+      animation-timeline: --aw-stack;
+      animation-range: cover 0% cover 100%;
     }
-    .aw__poster:nth-child(1) {
-      --rise: 25svh;
-      animation-range: cover 0px cover var(--S);
-    }
-    /* From the screen's foot: --S below its place is the foot exactly. */
     .aw__poster:nth-child(2) {
-      --rise: var(--S);
-      animation-range: cover calc(var(--S) + var(--pin) * 0.12) cover calc(var(--S) + var(--pin) * 0.44);
+      --ride: calc(var(--W) * 0.5);
     }
     .aw__poster:nth-child(3) {
-      --rise: var(--S);
-      animation-range: cover calc(var(--S) + var(--pin) * 0.56) cover calc(var(--S) + var(--pin) * 0.88);
+      --ride: var(--W);
     }
   }
 }
@@ -173,7 +171,7 @@
 @media (max-width: 899px) {
   .aw {
     --W: min(340px, 44vw, 52svh);
-    padding: calc(36svh / var(--site-zoom, 1)) 16px 96px;
+    padding: calc(36svh / var(--site-zoom, 1)) 16px max(96px, calc(14svh / var(--site-zoom, 1)));
   }
 }
 /* A phone held upright: a paragraph set again for it shows that setting.
@@ -181,7 +179,7 @@
 @media (max-width: 599px) {
   .aw {
     --W: min(64vw, 46svh);
-    padding: calc(36svh / var(--site-zoom, 1)) 12px 80px;
+    padding: calc(36svh / var(--site-zoom, 1)) 12px max(80px, calc(14svh / var(--site-zoom, 1)));
   }
   .aw__wide {
     display: none;
@@ -189,7 +187,7 @@
   .aw__phone {
     display: block;
   }
-  .aw__deal {
+  .aw__stack {
     margin-top: 56px;
   }
 }
