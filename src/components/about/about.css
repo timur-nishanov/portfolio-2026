@@ -67,13 +67,14 @@
    before and tilted a touch, and laid partly over it (its top on the lower
    part of the one before; the later one on top), with a soft shadow under
    each: the FWA's own white would otherwise melt into the page, and the one
-   on top needs an edge. */
+   on top needs an edge. The first lies close under the words, at a size
+   that lets the two share a laptop's screen. */
 .aw__stack {
-  --W: min(380px, 30vw, 52svh);
+  --W: min(340px, 26vw, 44svh);
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin: clamp(64px, 7vw, 112px) 0 0;
+  margin: clamp(40px, 4vw, 64px) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -104,11 +105,14 @@
     0 1px 2px rgba(8, 8, 10, 0.06),
     0 14px 36px -10px rgba(8, 8, 10, 0.24);
 }
-/* As each comes on screen it slides up a little further than the page, and
-   lands on the one before: they arrive one after another, with nothing held
-   and no part of the page slowed. Tied to the scroll by the browser (on the
-   compositor, in step with it); where it can't, or motion is to be reduced,
-   they simply lie there. */
+/* The first lies there with the words. Each after it, as it comes on
+   screen, slides up a little further than the page and lands on the one
+   before: they arrive one after another, with nothing held and no part of
+   the page slowed. The first slid in too, and with the words in the middle
+   of the screen it was still a screen's fifth below its place: under them
+   was an empty stretch and a red sliver at the screen's foot. Tied to the
+   scroll by the browser (on the compositor, in step with it); where it
+   can't, or motion is to be reduced, they simply lie there. */
 @keyframes aw-deal {
   from {
     translate: var(--x) var(--rise);
@@ -119,8 +123,8 @@
 }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .aw__poster {
-      --rise: 22svh;
+    .aw__poster + .aw__poster {
+      --rise: 18svh;
       animation: aw-deal linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 45%;
@@ -151,6 +155,6 @@
   }
   .aw__stack {
     --W: min(64vw, 46svh);
-    margin-top: 56px;
+    margin-top: 40px;
   }
 }
