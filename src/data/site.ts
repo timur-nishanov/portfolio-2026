@@ -12,9 +12,11 @@ export const site = {
   hero: {
     // New first screen (Figma 2:384): the title rides the top bar, the
     // tagline sits at the bottom, two authored lines: where he works, and
-    // on what.
+    // on what. The employer is set in the site's secondary grey
+    // (HeroTagline).
     title: 'Hey! I’m Timur',
     tagline: ['senior product designer at Higgsfield AI', 'currently working on AI agents'],
+    employer: 'Higgsfield AI',
   },
   meta: {
     title: 'Timur Nishanov · Product Designer',
