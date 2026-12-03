@@ -50,11 +50,14 @@
   height: 44px;
 }
 
+/* The site's one large size (--t-display, globals.css), as the tagline at
+   the first screen's foot: 20px, and 15px on a phone, where at a fixed 20px
+   the title stood a size above the tagline under it. */
 .site-title {
   position: relative;
   z-index: 4;
   margin: 0;
-  font: 400 20px/1.32 var(--menu-font);
+  font: 400 var(--t-display)/1.32 var(--menu-font);
   letter-spacing: 0;
   color: var(--menu-title-ink);
   white-space: nowrap;
