@@ -1,11 +1,11 @@
 /* ===========================================================================
    About me + the award diplomas (AboutAwards): the words in the middle of
-   the column, and the three diplomas under them one after another, each
-   coming up onto the one before as the page scrolls: a loose pile of papers
-   dealt down the column. All in the page's own scroll. It was a sticky stage
-   three screens tall that held the words, crawling up and fading under the
-   top, while the diplomas glided up over them into a fan of thin slivers:
-   the page seemed to stick, and the layers read as clutter.
+   the column, and the three diplomas under them dealt one after another
+   onto a pile as the page scrolls, each landing right over the one before.
+   All in the page's own scroll. It was a sticky stage three screens tall
+   that held the words, crawling up and fading under the top, while the
+   diplomas glided up over them into a fan of thin slivers: the page seemed
+   to stick, and the layers read as clutter.
    =========================================================================== */
 
 /* The words start two fifths of a screen under the first screen's edge.
@@ -69,15 +69,14 @@
 }
 
 /* --- the diplomas --------------------------------------------------------- */
-/* One under another down the middle, each a little to one side of the one
-   before and tilted a touch, and laid partly over it (its top on the lower
-   part of the one before; the later one on top), with a soft shadow under
-   each: the FWA's own white would otherwise melt into the page, and the one
-   on top needs an edge. */
+/* A pile: the three in one place, each a touch to one side of the one under
+   it and tilted a little, so the edges of the ones below show, with a soft
+   shadow under each: the FWA's own white would otherwise melt into the page,
+   and the one on top needs an edge. */
 .aw__stack {
   --W: min(380px, 30vw, 52svh);
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  justify-items: center;
   align-items: center;
   margin: clamp(64px, 7vw, 112px) 0 0;
   padding: 0;
@@ -85,21 +84,19 @@
 }
 .aw__poster {
   --x: 0%;
+  grid-area: 1 / 1;
   width: var(--W);
   rotate: var(--tilt);
   translate: var(--x) 0;
 }
 .aw__poster:nth-child(1) {
-  --x: -16%;
+  --x: -6%;
 }
 .aw__poster:nth-child(2) {
-  --x: 14%;
+  --x: 5%;
 }
 .aw__poster:nth-child(3) {
-  --x: -4%;
-}
-.aw__poster + .aw__poster {
-  margin-top: calc(var(--W) * -0.5);
+  --x: -1%;
 }
 .aw__poster img {
   display: block;
@@ -110,11 +107,15 @@
     0 1px 2px rgba(8, 8, 10, 0.06),
     0 14px 36px -10px rgba(8, 8, 10, 0.24);
 }
-/* As each comes on screen it slides up a little further than the page, and
-   lands on the one before: they arrive one after another, with nothing held
-   and no part of the page slowed. Tied to the scroll by the browser (on the
-   compositor, in step with it); where it can't, or motion is to be reduced,
-   they simply lie there. */
+/* Dealt one after another as the pile crosses the screen, with nothing held
+   and no part of the page slowed: the first comes up from below as the pile
+   comes on screen; the second comes up after it, faster than the page, and
+   lands right over it; the third the same over the second while the pile
+   is still in the middle of the screen, where the whole pile then reads. Each by its own stretch of the
+   pile's way across the screen (they share its place, so its view timeline
+   too). Tied to the scroll by the browser (on the compositor, in step with
+   it); where it can't, or motion is to be reduced, the pile simply lies
+   there. They used to lie down the column, each over half the one before. */
 @keyframes aw-deal {
   from {
     translate: var(--x) var(--rise);
@@ -126,10 +127,20 @@
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .aw__poster {
-      --rise: 22svh;
       animation: aw-deal linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 45%;
+    }
+    .aw__poster:nth-child(1) {
+      --rise: 22svh;
+      animation-range: cover 0% cover 22%;
+    }
+    .aw__poster:nth-child(2) {
+      --rise: 40svh;
+      animation-range: cover 8% cover 32%;
+    }
+    .aw__poster:nth-child(3) {
+      --rise: 40svh;
+      animation-range: cover 18% cover 42%;
     }
   }
 }
