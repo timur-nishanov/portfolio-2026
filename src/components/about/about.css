@@ -119,15 +119,20 @@
     0 14px 36px -10px rgba(8, 8, 10, 0.24);
 }
 /* They ride onto each other as the page scrolls, all three at once and all
-   the way: every one moves up with the page, the second a little faster
-   than the first and the third faster again, so each keeps sliding further
-   over the one before, from two fifths of its width at the screen's foot to
-   a little over a whole width by the time they leave at its top (--from,
-   --to: at half to a whole they read as a little static; in the middle of
-   the screen they lie as they did then). Nothing is held and none waits:
-   one clock for the three, the stack's own way across the screen (its view
-   timeline), a straight line from end to end. On the compositor, in step
-   with the scroll.
+   the way: every one moves up a little faster than the page, the second
+   faster than the first and the third faster again, so each keeps sliding
+   further over the one before, from two fifths of its width at the screen's
+   foot to a little over a whole width by the time they leave at its top
+   (--from, --to: at half to a whole they read as a little static; in the
+   middle of the screen they lie as they did then). On the way they slide in
+   towards the middle, the first and the third from the left and the second
+   from the right (--slide), and straighten from twice and a half their tilt
+   to it. The first moves too: riding with the page alone it read as static
+   while the other two moved (--drift: all three go from a quarter of a
+   width below their places to as far above). Nothing is held and none
+   waits: one clock for the three, the stack's own way across the screen
+   (its view timeline), a straight line from end to end. On the compositor,
+   in step with the scroll.
 
    The stack's box is the three as they end, close together; they start
    below their places in it (--ride), spread out, so the room they close up
@@ -143,10 +148,12 @@
    the "foot" showed there, cut off from the pile. */
 @keyframes aw-ride {
   from {
-    translate: var(--x) var(--ride);
+    translate: calc(var(--x) + var(--slide)) calc(var(--ride) + var(--drift));
+    rotate: calc(var(--tilt) * 2.5);
   }
   to {
-    translate: var(--x) 0;
+    translate: var(--x) calc(var(--drift) * -1);
+    rotate: var(--tilt);
   }
 }
 @supports (animation-timeline: view()) {
@@ -156,19 +163,39 @@
          going out. */
       --from: 0.4;
       --to: 1.1;
+      --drift: calc(var(--W) * 0.25);
       view-timeline: --aw-stack block;
     }
-    .aw__poster + .aw__poster {
-      margin-top: calc(var(--W) * var(--to) * -1);
+    .aw__poster {
+      --ride: 0px;
       animation: aw-ride linear both;
       animation-timeline: --aw-stack;
       animation-range: cover 0% cover 100%;
     }
+    .aw__poster + .aw__poster {
+      margin-top: calc(var(--W) * var(--to) * -1);
+    }
+    .aw__poster:nth-child(1) {
+      --slide: -8%;
+    }
     .aw__poster:nth-child(2) {
       --ride: calc(var(--W) * (var(--to) - var(--from)));
+      --slide: 8%;
     }
     .aw__poster:nth-child(3) {
       --ride: calc(var(--W) * (var(--to) - var(--from)) * 2);
+      --slide: -8%;
+    }
+    /* On a phone the diplomas take most of the width: a shorter slide keeps
+       the first's tilted corner on the screen as it comes in. */
+    @media (max-width: 599px) {
+      .aw__poster:nth-child(1),
+      .aw__poster:nth-child(3) {
+        --slide: -5%;
+      }
+      .aw__poster:nth-child(2) {
+        --slide: 5%;
+      }
     }
   }
 }
