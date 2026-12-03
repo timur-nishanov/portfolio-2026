@@ -28,10 +28,12 @@ export type CollageItem = {
 // The strongest clips only: the two posters went, and with them the clips
 // that read as plain screens or said again what another one says (Beri
 // Zaryad's two map flows, Chums' welcome, Cedro's streak, the third Kritika
-// clip). Nine are left, in the order they stood in: the Dynamic Island
-// concept second and the design battle third, as chosen, and the 3D loop
-// last. Wide and upright clips mostly take turns, and no two iMacs follow
-// each other.
+// clip). Nine are left, wide and upright strictly in turn, five wide to four
+// upright, so no two of a shape follow each other down the column: the
+// Dynamic Island concept second, as chosen, the design battle fourth, a
+// wide one between them (Artem's site, the site the awards above are for),
+// and the 3D loop last. The two filmed ones (Kritika, the design battle),
+// the two Kritika clips and the two iMacs (Stepicon, Moneta) stand apart.
 //
 // The filmed ones (the app in hand) and the 3D loop aside, every clip is a
 // render on a plain background, a warm grey with a vignette or white; those
@@ -65,6 +67,17 @@ export const collage: CollageItem[] = [
     },
   },
   {
+    id: 'artem',
+    title: 'Artem Shcherbakov’s site',
+    video: {
+      src: '/random/artem-site.mp4', // artem_404_1600x1200_60.mp4, 1600×1200 (4:3), 60fps, no audio
+      poster: '/random/artem-site.webp',
+      width: 1600,
+      height: 1200,
+      alt: 'The artemartemartem.com 404 page in a browser: “page not found” inks in, and cut-out heads trail the cursor across it',
+    },
+  },
+  {
     id: 'design-battle',
     title: 'Design battle app',
     small: true,
@@ -74,17 +87,6 @@ export const collage: CollageItem[] = [
       width: 678,
       height: 848,
       alt: 'A phone on a wooden table: the semifinals of a design battle, a countdown to the final, a live duel at 128 votes and its brief; then “who wins?”, two onboarding screens swiped between, and a vote',
-    },
-  },
-  {
-    id: 'artem',
-    title: 'Artem Shcherbakov’s site',
-    video: {
-      src: '/random/artem-site.mp4', // artem_404_1600x1200_60.mp4, 1600×1200 (4:3), 60fps, no audio
-      poster: '/random/artem-site.webp',
-      width: 1600,
-      height: 1200,
-      alt: 'The artemartemartem.com 404 page in a browser: “page not found” inks in, and cut-out heads trail the cursor across it',
     },
   },
   {
