@@ -17,3 +17,10 @@
     animation-range: 4svh 26svh;
   }
 }
+
+/* The employer in the tagline, in the site's secondary grey: the about
+   block's link and the outro's address are in it (about.css, outro.css),
+   4.9:1 on the page. */
+.hero-tagline__quiet {
+  color: rgba(8, 8, 10, 0.57);
+}

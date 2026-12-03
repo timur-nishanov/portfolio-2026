@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { Fragment, useEffect, useRef } from 'react';
 import { site } from '@/data/site';
 import { cancelFrame, scheduleFrame, type FrameJob } from '@/lib/frame';
 import './hero.css';
@@ -63,13 +63,31 @@ export function HeroTagline() {
       className="hero-tagline t-title absolute inset-x-4 bottom-[21px] select-none text-center text-ink-strong"
     >
       <span className="sr-only">Timur, </span>
-      {site.hero.tagline.map((line) => (
-        // Balanced: on a phone the long first line splits in two even
-        // halves instead of leaving one word on a line of its own.
-        <span key={line} className="block text-balance">
-          {line}
-        </span>
-      ))}
+      {site.hero.tagline.map((line, i) => {
+        // The employer in the site's secondary grey (hero.css), the rest as
+        // it was.
+        const [before, ...rest] = line.split(site.hero.employer);
+        return (
+          <Fragment key={line}>
+            {/* A space between the lines for a screen reader ("…Higgsfield
+                AI currently…"); between blocks it takes no room. */}
+            {i > 0 && ' '}
+            {/* Balanced: on a phone the long first line splits in two even
+                halves instead of leaving one word on a line of its own. */}
+            <span className="block text-balance">
+              {rest.length ? (
+                <>
+                  {before}
+                  <span className="hero-tagline__quiet">{site.hero.employer}</span>
+                  {rest.join(site.hero.employer)}
+                </>
+              ) : (
+                line
+              )}
+            </span>
+          </Fragment>
+        );
+      })}
     </h1>
   );
 }
