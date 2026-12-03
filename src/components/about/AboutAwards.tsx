@@ -41,7 +41,9 @@ function Lines({ lines, className }: { lines: AboutLine[]; className?: string })
 export function AboutAwards() {
   return (
     <section id="awards" aria-labelledby="about-heading" className="aw">
-      <div className="aw__text">
+      {/* The menu's "Awards" lands with the words in the middle of the
+          screen, not at the section's top: that is the air above them. */}
+      <div className="aw__text" data-scroll-frame>
         <h2 id="about-heading" className="sr-only">
           About me and awards
         </h2>
