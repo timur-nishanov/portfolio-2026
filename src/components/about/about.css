@@ -8,8 +8,14 @@
    the page seemed to stick, and the layers read as clutter.
    =========================================================================== */
 
+/* The words start two fifths of a screen under the first screen's edge.
+   The tagline at its foot is set as they are (the same face and size,
+   centred), and at 180px apart the two read as one text running on. Now,
+   with the words in the middle of the screen, the tagline is out of it, and
+   in between they stand nearly half a screen apart. Divided by the zoom like
+   every full-viewport length. */
 .aw {
-  padding: clamp(112px, 11vw, 176px) 20px clamp(104px, 10vw, 168px);
+  padding: calc(42svh / var(--site-zoom, 1)) 20px clamp(104px, 10vw, 168px);
 }
 
 /* --- the text ------------------------------------------------------------- */
@@ -135,7 +141,7 @@
 /* --- phones ---------------------------------------------------------------- */
 @media (max-width: 899px) {
   .aw {
-    padding: 104px 16px 96px;
+    padding: calc(36svh / var(--site-zoom, 1)) 16px 96px;
   }
   .aw__stack {
     --W: min(340px, 44vw, 52svh);
@@ -145,7 +151,7 @@
    The sides come in a little, and the diplomas take most of the width. */
 @media (max-width: 599px) {
   .aw {
-    padding: 88px 12px 80px;
+    padding: calc(36svh / var(--site-zoom, 1)) 12px 80px;
   }
   .aw__wide {
     display: none;
