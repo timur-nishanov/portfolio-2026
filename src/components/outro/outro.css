@@ -34,6 +34,11 @@
   display: block;
   text-wrap: balance;
 }
+/* The address: the site's secondary grey, as the about block's link
+   (about.css), 4.9:1 on the page. */
+.outro__quiet {
+  color: rgba(8, 8, 10, 0.57);
+}
 
 /* --- the balls -------------------------------------------------------------- */
 /* The stage is the whole screen; the balls fall in from above and rest on
