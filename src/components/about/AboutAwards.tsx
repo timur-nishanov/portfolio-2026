@@ -31,11 +31,13 @@ function Lines({ lines, className }: { lines: AboutLine[]; className?: string })
  * About me, and the award diplomas under it (#awards, the menu's "Awards"):
  * the words in the middle of the column, and the three diplomas below them
  * dealt one after another onto a pile, each landing right over the one
- * before. Everything scrolls with the page; the diplomas only slide up
- * faster than it, each on its own stretch of the scroll (about.css). This
- * was a sticky stage three screens tall, the words held and fading under
- * the top while the diplomas glided up over them into thin slivers: the
- * page seemed to stick, and the layers read as clutter.
+ * before. The words scroll with the page; the pile holds in the middle of
+ * the screen for a screen and a half of scroll while the diplomas come up
+ * onto it one at a time, each on its own stretch, with time to see each
+ * before the next covers it (about.css). This was a sticky stage three
+ * screens tall, the words held and fading under the top while the diplomas
+ * glided up over them into thin slivers: the page seemed to stick, and the
+ * layers read as clutter.
  */
 export function AboutAwards() {
   return (
@@ -55,20 +57,25 @@ export function AboutAwards() {
           </Fragment>
         ))}
       </div>
-      <ol className="aw__stack" aria-label="Awards">
-        {awardPosters.map((poster) => (
-          <li key={poster.id} className="aw__poster" style={{ '--tilt': `${poster.tilt}deg` } as React.CSSProperties}>
-            <Image
-              src={poster.src}
-              width={poster.width}
-              height={poster.height}
-              sizes="(max-width: 599px) 31vw, (max-width: 899px) 26vw, 300px"
-              alt={poster.alt}
-              loading="lazy"
-            />
-          </li>
-        ))}
-      </ol>
+      {/* The pile's track: the pile holds in the middle of the screen while
+          the page scrolls the length of it, and the diplomas are dealt onto
+          it meanwhile (about.css). */}
+      <div className="aw__deal">
+        <ol className="aw__stack" aria-label="Awards">
+          {awardPosters.map((poster) => (
+            <li key={poster.id} className="aw__poster" style={{ '--tilt': `${poster.tilt}deg` } as React.CSSProperties}>
+              <Image
+                src={poster.src}
+                width={poster.width}
+                height={poster.height}
+                sizes="(max-width: 599px) 64vw, (max-width: 899px) 44vw, 380px"
+                alt={poster.alt}
+                loading="lazy"
+              />
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
   );
 }
