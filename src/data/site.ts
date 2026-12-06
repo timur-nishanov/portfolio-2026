@@ -15,13 +15,13 @@ export const site = {
     // on what. The employer is set in the site's secondary grey
     // (HeroTagline).
     title: 'Hey! I’m Timur',
-    tagline: ['senior product designer at Higgsfield AI', 'currently working on AI agents'],
+    tagline: ['designer at Higgsfield AI', 'currently working on AI agents'],
     employer: 'Higgsfield AI',
   },
   meta: {
     title: 'Timur Nishanov · Product Designer',
     description:
-      'Senior product designer at Higgsfield AI, currently working on AI agents. Selected product work, experiments and awards.',
+      'Designer at Higgsfield AI, currently working on AI agents. Selected product work, experiments and awards.',
   },
   // The card a link unfurls into (lib/metadata): the first screen, drawn
   // still, 1200×630 (public/og.png, scripts/render-og.mjs).
@@ -29,6 +29,6 @@ export const site = {
     image: '/og.png',
     width: 1200,
     height: 630,
-    alt: 'Hey! I’m Timur: senior product designer at Higgsfield AI, currently working on AI agents',
+    alt: 'Hey! I’m Timur: designer at Higgsfield AI, currently working on AI agents',
   },
 } as const;

@@ -22,7 +22,7 @@ const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: site.name,
-  jobTitle: 'Senior Product Designer',
+  jobTitle: 'Designer',
   worksFor: { '@type': 'Organization', name: 'Higgsfield AI', url: 'https://higgsfield.ai' },
   url: site.url,
   address: { '@type': 'PostalAddress', addressLocality: 'Bangkok', addressCountry: 'TH' },
