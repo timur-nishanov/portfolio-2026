@@ -31,7 +31,7 @@ body{width:1200px;height:630px;background:#f7f7f5;font-family:Inter,'SF Pro',-ap
 </style></head><body>
 <div class="title">Hey! I’m Timur<span class="chev"><svg viewBox="0 0 12 12" width="24" height="24" style="transform:scaleY(-1)"><path d="M2.5 7.6 6 4.1l3.5 3.5" fill="none" stroke="#1c1c1e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
 <img class="head" src="data:image/webp;base64,${head}">
-<div class="tag">senior product designer at <span style="color:rgba(8,8,10,.57)">Higgsfield AI</span><br>currently working on AI agents</div>
+<div class="tag">designer at <span style="color:rgba(8,8,10,.57)">Higgsfield AI</span><br>currently working on AI agents</div>
 </body></html>`;
 
 const browser = await chromium.launch();
