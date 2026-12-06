@@ -2,6 +2,9 @@
 // big clip per project, one under another down the middle of the page, its
 // title underneath.
 
+import { assets } from './assets';
+import type { PhoneScreen } from './showcase';
+
 export type CollageVideo = {
   src: string;
   poster: string;
@@ -14,6 +17,11 @@ export type CollageVideo = {
   phoneAspect?: string;
 };
 
+/** A case card's preview, as it was on the home page: a screen recording in
+ *  the site's iPhone or monitor frame (PhoneMockup, MonitorMockup), on a
+ *  stage of the cards' grey, as the renders' devices stand on theirs. */
+export type CollageMockup = { device: 'phone' | 'monitor'; screen: PhoneScreen };
+
 export type CollageItem = {
   id: string;
   /** What it is, plainly: the project, and the part of it shown if there is
@@ -22,18 +30,19 @@ export type CollageItem = {
   /** Set smaller than the others: its source is small, and at their size it
    *  comes out soft. */
   small?: boolean;
-  video: CollageVideo;
-};
+} & ({ video: CollageVideo } | { mockup: CollageMockup });
 
 // The strongest clips only: the two posters went, and with them the clips
 // that read as plain screens or said again what another one says (Beri
 // Zaryad's two map flows, Chums' welcome, Cedro's streak, the third Kritika
-// clip). Nine are left, wide and upright strictly in turn, five wide to four
-// upright, so no two of a shape follow each other down the column: the
-// design battle second, as chosen, the Dynamic Island concept fourth, a
-// wide one between them (Artem's site, the site the awards above are for),
-// and the 3D loop last. The two Kritika clips and the two iMacs (Stepicon,
-// Moneta) stand apart.
+// clip). Three of the old case cards' previews came back as mockups:
+// Chums' and Alice's phones and Urbantiger's monitor. Twelve, wide and
+// upright strictly in turn, six of each, so no two of a shape follow each
+// other down the column: the design battle second, as chosen, the Dynamic
+// Island concept fourth, a wide one between them (Artem's site, the site
+// the awards above are for). The two Kritika clips stand apart, as do the
+// two light phones (Chums, Kritika's review) and the four screens on a desk
+// (Artem's site, Stepicon, Urbantiger, Moneta), never two of them running.
 //
 // The filmed ones (the app in hand) and the 3D loop aside, every clip is a
 // render on a plain background, a warm grey with a vignette or white; those
@@ -104,6 +113,34 @@ export const collage: CollageItem[] = [
     },
   },
   {
+    id: 'chums',
+    title: 'Chums, a Web3 messenger',
+    mockup: {
+      device: 'phone',
+      screen: {
+        framed: true,
+        type: 'video',
+        src: assets.chumsCaseVideo,
+        poster: assets.chumsCasePoster,
+        alt: 'Chums messenger: the chat list and a conversation',
+      },
+    },
+  },
+  {
+    id: 'urbantiger',
+    title: 'Urbantiger online store',
+    mockup: {
+      device: 'monitor',
+      screen: {
+        framed: true,
+        type: 'video',
+        src: assets.urbantigerCaseVideo,
+        poster: assets.urbantigerCasePoster,
+        alt: 'Urbantiger: choosing a gift card design',
+      },
+    },
+  },
+  {
     id: 'kritika-review',
     title: 'Kritika, adding a review',
     video: {
@@ -127,14 +164,17 @@ export const collage: CollageItem[] = [
     },
   },
   {
-    id: 'opus-experiment',
-    title: 'Quick experiment with Opus 5.5',
-    video: {
-      src: '/random/opus-experiment.mp4', // D4OzCiDYGSrnN6HD.mp4, 960×1200 (4:5), 60fps, no audio
-      poster: '/random/opus-experiment.webp',
-      width: 960,
-      height: 1200,
-      alt: 'A reward screen on an iPhone: hold to unlock, and a chrome drop bursts into a star',
+    id: 'alice',
+    title: 'Yandex Alice concept',
+    mockup: {
+      device: 'phone',
+      screen: {
+        framed: true,
+        type: 'video',
+        src: assets.aliceCaseVideo,
+        poster: assets.aliceCasePoster,
+        alt: 'Alice on the lock screen: a warm-up card after a short night',
+      },
     },
   },
   {
@@ -146,6 +186,17 @@ export const collage: CollageItem[] = [
       width: 1600,
       height: 900,
       alt: 'A 3D animation in a loop: a man walks over a turning globe with his eyes on his phone, from a tropical beach with a palm, a hut and a longtail boat into a knitted winter land with a yurt, a horse sledge, an apple stall and a camel, his clothes changing on the way, and back to the beach',
+    },
+  },
+  {
+    id: 'opus-experiment',
+    title: 'Quick experiment with Opus 5.5',
+    video: {
+      src: '/random/opus-experiment.mp4', // D4OzCiDYGSrnN6HD.mp4, 960×1200 (4:5), 60fps, no audio
+      poster: '/random/opus-experiment.webp',
+      width: 960,
+      height: 1200,
+      alt: 'A reward screen on an iPhone: hold to unlock, and a chrome drop bursts into a star',
     },
   },
 ];

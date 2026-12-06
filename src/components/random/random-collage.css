@@ -92,6 +92,25 @@
   object-fit: cover;
 }
 
+/* A case card's preview (randomCollage.ts): the recording in its iPhone or
+   monitor frame, centred on a stage of the cards' grey, its corners the
+   clips'. The phone stands 84% of the stage's height, as the renders'
+   phones do (the Dynamic Island concept's: 84%); the monitor 82%, about as
+   wide a share of a 16:9 stage as the iMacs take of theirs. */
+.rc__stage {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #e6e6e7;
+}
+.rc__device {
+  height: 84%;
+}
+.rc__stage[data-device='monitor'] .rc__device {
+  height: 82%;
+}
+
 /* The case cards' title style: SF Pro 20 / 132%, centred under the clip. */
 .rc__title {
   margin: 16px 0 0;
@@ -142,7 +161,8 @@
   .rc__media {
     aspect-ratio: var(--ar-phone, var(--ar));
   }
-  .rc__video {
+  .rc__video,
+  .rc__stage {
     border-radius: 10px;
   }
 }

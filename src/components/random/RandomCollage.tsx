@@ -1,7 +1,9 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { collage, type CollageVideo } from '@/data/randomCollage';
+import { collage, type CollageMockup, type CollageVideo } from '@/data/randomCollage';
+import { MonitorMockup } from '@/components/showcase/MonitorMockup';
+import { PhoneMockup } from '@/components/showcase/PhoneMockup';
 import { useLazyVideo, type VideoWatch } from '@/hooks/useLazyVideo';
 import { cancelFrame, scheduleFrame, type FrameJob } from '@/lib/frame';
 import './random-collage.css';
@@ -34,6 +36,25 @@ function Clip({ video }: { video: CollageVideo }) {
     </>
   );
 }
+
+/** A case card's preview: the recording in the site's iPhone or monitor
+    frame, centred on the stage (random-collage.css). */
+function Mockup({ mockup }: { mockup: CollageMockup }) {
+  return (
+    <div className="rc__device">
+      {mockup.device === 'phone' ? (
+        <PhoneMockup phone={mockup.screen} watch={CLIP_WATCH} />
+      ) : (
+        <MonitorMockup screen={mockup.screen} watch={CLIP_WATCH} />
+      )}
+    </div>
+  );
+}
+
+/** A mockup's stage: an upright one for a phone, as the renders' phones
+    stand on 4:5; a wide one for a monitor, as the iMacs' 16:9, and 4:3 on a
+    phone, where 16:9 left the monitor small (as the iMacs' phoneAspect). */
+const STAGE = { phone: { ar: '4 / 5', phone: undefined }, monitor: { ar: '16 / 9', phone: '4 / 3' } };
 
 // How far each card lags behind the page each way while it crosses the
 // screen, as a share of the screen's height: the upright ones more than the
@@ -128,30 +149,42 @@ export function RandomCollage() {
         Playground
       </h2>
       <ul className="rc__list">
-        {collage.map(({ id, title, small, video }) => (
-          <li
-            key={id}
-            className="rc__item"
-            data-shape={video.height > video.width ? 'upright' : 'wide'}
-            data-size={small ? 'small' : undefined}
-          >
-            <div className="rc__card">
-              <div
-                className="rc__media"
-                // The clip's own shape; on a phone perhaps one set for it there.
-                style={
-                  {
-                    '--ar': `${video.width} / ${video.height}`,
-                    '--ar-phone': video.phoneAspect,
-                  } as React.CSSProperties
+        {collage.map((item) => {
+          // A clip's box is its own shape (on a phone perhaps one set for it
+          // there); a mockup's, its stage.
+          const box =
+            'video' in item
+              ? {
+                  ar: `${item.video.width} / ${item.video.height}`,
+                  phone: item.video.phoneAspect,
+                  upright: item.video.height > item.video.width,
                 }
-              >
-                <Clip video={video} />
+              : { ...STAGE[item.mockup.device], upright: item.mockup.device === 'phone' };
+          return (
+            <li
+              key={item.id}
+              className="rc__item"
+              data-shape={box.upright ? 'upright' : 'wide'}
+              data-size={item.small ? 'small' : undefined}
+            >
+              <div className="rc__card">
+                <div
+                  className={'video' in item ? 'rc__media' : 'rc__media rc__stage'}
+                  data-device={'mockup' in item ? item.mockup.device : undefined}
+                  style={
+                    {
+                      '--ar': box.ar,
+                      '--ar-phone': box.phone,
+                    } as React.CSSProperties
+                  }
+                >
+                  {'video' in item ? <Clip video={item.video} /> : <Mockup mockup={item.mockup} />}
+                </div>
+                <h3 className="rc__title">{item.title}</h3>
               </div>
-              <h3 className="rc__title">{title}</h3>
-            </div>
-          </li>
-        ))}
+            </li>
+          );
+        })}
       </ul>
     </section>
   );
