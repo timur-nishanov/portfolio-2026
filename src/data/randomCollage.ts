@@ -36,13 +36,18 @@ export type CollageItem = {
 // that read as plain screens or said again what another one says (Beri
 // Zaryad's two map flows, Chums' welcome, Cedro's streak, the third Kritika
 // clip). Three of the old case cards' previews came back as mockups:
-// Chums' and Alice's phones and Urbantiger's monitor. Twelve, wide and
-// upright strictly in turn, six of each, so no two of a shape follow each
-// other down the column: the design battle second, as chosen, the Dynamic
-// Island concept fourth, a wide one between them (Artem's site, the site
-// the awards above are for). The two Kritika clips stand apart, as do the
-// two light phones (Chums, Kritika's review) and the four screens on a desk
-// (Artem's site, Stepicon, Urbantiger, Moneta), never two of them running.
+// Chums' and Alice's phones and Urbantiger's monitor. Thirteen, wide and
+// upright strictly in turn, seven wide and six upright, so no two of a
+// shape follow each other down the column: the design battle second, as
+// chosen, the Dynamic Island concept fourth, a wide one between them
+// (Artem's site, the site the awards above are for). The two Kritika clips
+// stand apart, as do the light phones (Chums, Kritika's review, Beri
+// Zaryad) and the four screens on a desk (Artem's site, Stepicon,
+// Urbantiger, Moneta), never two of them running. Beri Zaryad's return
+// closes the block, as asked: upright, after the Opus experiment it would
+// have made the one pair of a shape, so its phone stands on a wide stage,
+// the clip's own grey carried out to 4:3, the phone a touch taller than
+// the uprights' (on a phone the stage is square, below).
 //
 // The filmed ones (the app in hand) and the 3D loop aside, every clip is a
 // render on a plain background, a warm grey with a vignette or white; those
@@ -197,6 +202,24 @@ export const collage: CollageItem[] = [
       width: 960,
       height: 1200,
       alt: 'A reward screen on an iPhone: hold to unlock, and a chrome drop bursts into a star',
+    },
+  },
+  {
+    id: 'beri-zaryad-return',
+    title: 'Beri Zaryad, returning a powerbank',
+    video: {
+      // The case's 03-return.mp4, its white stage the cards' grey (one mask
+      // of the phone for the whole clip), 1080×1350, carried out to 1800×1350
+      // (4:3) with that grey, 60fps, no audio.
+      src: '/random/beri-zaryad-return.mp4',
+      poster: '/random/beri-zaryad-return.webp',
+      width: 1800,
+      height: 1350,
+      alt: 'Beri Zaryad on an iPhone: finishing the rent at a bonus station, the code, the return, five stars for the rent and the 15% discount on the next one',
+      // On a phone, square: at its own 4:5 it made a pair with the Opus
+      // experiment's card, at 4:3 its phone came out three fifths of the
+      // others'; square, it is four fifths of theirs.
+      phoneAspect: '1 / 1',
     },
   },
 ];
