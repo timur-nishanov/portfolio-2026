@@ -135,7 +135,13 @@ function MenuContentInner({ id, labelledBy, open, contentRef, handleRef, onClose
   const goTo = (sectionId: string) => {
     onClose(true);
     const el = document.getElementById(sectionId);
-    if (!el) return; // section not on the page yet — just close
+    if (!el) {
+      // The sections are the home page's: from another page (the cases'
+      // own), the row goes there; on the home page, without it, it only
+      // closes.
+      if (window.location.pathname !== '/') window.location.assign(`/#${sectionId}`);
+      return;
+    }
     // A section can name the block that frames it (Work: the first case
     // card). When that block fits the screen it lands in the middle of it;
     // otherwise the section starts just under the header.

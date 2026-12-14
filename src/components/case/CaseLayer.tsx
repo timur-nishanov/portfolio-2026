@@ -63,6 +63,13 @@ export function CaseLayer() {
   // into the chip where it is about to show, or where it came out of.
   const seedRef = useRef<MorphSeed | null>(null);
   const pointerRef = useRef<Pointer | null>(null);
+  // The address of the page the layer is on (the cases' own page, or home):
+  // where a case with no history entry of its own leaves the address on
+  // closing.
+  const pageRef = useRef('/');
+  useEffect(() => {
+    pageRef.current = window.location.pathname;
+  }, []);
 
   // The article is fetched first where it is not in yet (registry): a card
   // under the pointer, or any card once the cards are near, has asked for
@@ -159,7 +166,7 @@ export function CaseLayer() {
       window.history.back();
     } else {
       close();
-      window.history.replaceState(window.history.state, '', '/');
+      window.history.replaceState(window.history.state, '', pageRef.current);
     }
   }, [close]);
 
