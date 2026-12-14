@@ -36,14 +36,16 @@ export type CollageItem = {
 // that read as plain screens or said again what another one says (Beri
 // Zaryad's two map flows, Chums' welcome, Cedro's streak, the third Kritika
 // clip). Three of the old case cards' previews came back as mockups:
-// Chums' and Alice's phones and Urbantiger's monitor. Thirteen, wide and
-// upright strictly in turn, seven wide and six upright, so no two of a
-// shape follow each other down the column: the design battle second, as
-// chosen, the Dynamic Island concept fourth, a wide one between them
-// (Artem's site, the site the awards above are for). The two Kritika clips
-// stand apart, as do the light phones (Chums, Kritika's review, Beri
-// Zaryad) and the four screens on a desk (Artem's site, Stepicon,
-// Urbantiger, Moneta), never two of them running. Beri Zaryad's return
+// Chums' and Alice's phones and Urbantiger's monitor. Fourteen, upright and
+// wide strictly in turn, seven of each, so no two of a shape follow each
+// other down the column. The haggling concept opens the block, as asked
+// (upright, ahead of Kritika's wide clip, so the turn holds); then the
+// design battle, as chosen, and the Dynamic Island concept two after it, a
+// wide one between them (Artem's site, the site the awards above are for).
+// The two Kritika clips stand apart, as do the light phones (the haggling
+// concept, Chums, Kritika's review, Beri Zaryad) and the four screens on a
+// desk (Artem's site, Stepicon, Urbantiger, Moneta), never two of them
+// running. Beri Zaryad's return
 // closes the block, as asked: upright, after the Opus experiment it would
 // have made the one pair of a shape, so its phone stands on a wide stage,
 // the clip's own grey carried out to 4:3, the phone a touch taller than
@@ -56,8 +58,26 @@ export type CollageItem = {
 // the devices), the devices left as they were. A new render goes the same way
 // (scripts/recolor-random.py), or its background shows warmer. The Dynamic
 // Island concept came rendered on that grey, flat and with no shadow, and is
-// as it came.
+// as it came. A phone that stands still on white (Beri Zaryad's return, the
+// haggling concept) goes by one mask of the phone for the whole clip
+// instead (on the haggling concept, the flood left the phone's bluish
+// shadow under it in blocks).
 export const collage: CollageItem[] = [
+  {
+    id: 'haggling',
+    title: 'Haggling concept',
+    video: {
+      // eb7ab892…58.mp4, an iPhone standing still on white with its shadow,
+      // 1080×1080, cut to 864×1080 (4:5) round the phone, the white the
+      // cards' grey and the shadow gone (one mask of the phone for the whole
+      // clip), 60fps, CRF 20, no audio.
+      src: '/random/haggling.mp4',
+      poster: '/random/haggling.webp',
+      width: 864,
+      height: 1080,
+      alt: 'An iPhone, haggling over a pocket radio listed at $180: two glass blobs above a price dial. The offer is dialled to $150 and sent; the blobs wait for the reply, merge into one green blob that says “ok, ok”, and turn into a tick. Then an offer of $140, the blobs stretching for each other, and a counter of $150 to accept',
+    },
+  },
   {
     id: 'kritika',
     title: 'Kritika, a film review app I’m building in SwiftUI',
