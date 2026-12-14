@@ -8,8 +8,9 @@ import { SmoothScrollProvider } from '@/components/providers/SmoothScrollProvide
 // The home page, one column after olliewagner.com: the head, the words and
 // the awards, the clips, and the last word with the balls. The cases are off
 // it for now; their pages stay where they were (app/cases), and their cards
-// with the layer that opened them over this page (showcase/CaseShowcase,
-// case/CaseLayer) can come back as they were.
+// with the layer that opens them (showcase/CaseShowcase, case/CaseLayer)
+// live on a page of their own linked from nowhere (app/cases-fom5zp), from
+// where they can come back as they were.
 export default function Home() {
   return (
     <SmoothScrollProvider>

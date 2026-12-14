@@ -6,8 +6,8 @@ export const menuTitle = site.hero.title;
 
 export type MenuSection = {
   label: string;
-  /** Section id to scroll to. The row still closes the menu when the section
-      is not on the page (they are hidden while only the first screen ships). */
+  /** Section id to scroll to, on the home page: from another page the row
+      goes there (/#id); on the home page without it, it only closes. */
   id: string;
   /** A file to open in a new tab instead of a section to scroll to. */
   href?: string;
