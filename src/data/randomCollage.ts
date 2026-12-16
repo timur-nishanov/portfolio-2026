@@ -35,15 +35,16 @@ export type CollageItem = {
 // The strongest clips only: the two posters went, and with them the clips
 // that read as plain screens or said again what another one says (Beri
 // Zaryad's two map flows, Chums' welcome, Cedro's streak, the third Kritika
-// clip). Three of the old case cards' previews came back as mockups:
-// Chums' and Alice's phones and Urbantiger's monitor. Fourteen, upright and
+// clip). Four of the old case cards' previews came back as mockups:
+// Kritika's, Chums' and Alice's phones and Urbantiger's monitor, Kritika's
+// (the app as it is now) where an older clip of it was. Fourteen, upright and
 // wide strictly in turn, seven of each, so no two of a shape follow each
 // other down the column. The haggling concept opens the block, as asked
 // (upright, ahead of Kritika's wide clip, so the turn holds); then the
 // design battle, as chosen, and the Dynamic Island concept two after it, a
 // wide one between them (Artem's site, the site the awards above are for).
 // The two Kritika clips stand apart, as do the light phones (the haggling
-// concept, Chums, Kritika's review, Beri Zaryad) and the four screens on a
+// concept, Chums, Kritika's stamp, Beri Zaryad) and the four screens on a
 // desk (Artem's site, Stepicon, Urbantiger, Moneta), never two of them
 // running. Beri Zaryad's return
 // closes the block, as asked: upright, after the Opus experiment it would
@@ -166,14 +167,19 @@ export const collage: CollageItem[] = [
     },
   },
   {
-    id: 'kritika-review',
-    title: 'Kritika, adding a review',
-    video: {
-      src: '/random/kritika-review.mp4', // BtJr5050gdQcQBWs.mp4, 960×1200 (4:5), 60fps, no audio
-      poster: '/random/kritika-review.webp',
-      width: 960,
-      height: 1200,
-      alt: 'Kritika: picking a poster, typing the film title and rating the plot, acting and action',
+    // The case card's preview: the app as it is now, where the clip of a
+    // review being added that stood here showed it as it was.
+    id: 'kritika-stamp',
+    title: 'Kritika, peeling a stamp',
+    mockup: {
+      device: 'phone',
+      screen: {
+        framed: true,
+        type: 'video',
+        src: assets.kritikaCaseVideo,
+        poster: assets.kritikaCasePoster,
+        alt: 'Kritika: peeling a film’s stamp into the collection, then opening the collection',
+      },
     },
   },
   {
