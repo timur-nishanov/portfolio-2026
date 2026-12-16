@@ -192,13 +192,15 @@
     --ball: calc(33vw / var(--site-zoom, 1));
   }
 }
-/* A phone held upright: the words go up into the screen's upper part, and
-   the balls under them grow to nearly half the width, two abreast, in the
-   room that leaves (Outro's sim fits them to it). */
+/* A phone held upright: the words stand a third of the way down, a little
+   above the middle of the screen once the browser's bars have tucked away,
+   and the balls under them take the room that leaves, up to nearly half
+   the width each, two or three abreast (Outro's sim fits them to it). At
+   15svh the words sat high, in the screen's top third. */
 @media (max-width: 599px) {
   .outro {
     justify-content: flex-start;
-    padding-top: 15svh;
+    padding-top: 30svh;
   }
   .outro__stage {
     --ball: calc(46vw / var(--site-zoom, 1));
