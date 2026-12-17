@@ -35,34 +35,31 @@ export type CollageItem = {
 // The strongest clips only: the two posters went, and with them the clips
 // that read as plain screens or said again what another one says (Beri
 // Zaryad's two map flows, Chums' welcome, Cedro's streak, the third Kritika
-// clip). Four of the old case cards' previews came back as mockups:
-// Kritika's, Chums' and Alice's phones and Urbantiger's monitor, Kritika's
-// (the app as it is now) where an older clip of it was. Fourteen, upright and
-// wide strictly in turn, seven of each, so no two of a shape follow each
-// other down the column. The haggling concept opens the block, as asked
-// (upright, ahead of Kritika's wide clip, so the turn holds); then the
-// design battle, as chosen, and the Dynamic Island concept two after it, a
-// wide one between them (Artem's site, the site the awards above are for).
-// The two Kritika clips stand apart, as do the light phones (the haggling
-// concept, Chums, Kritika's stamp, Beri Zaryad) and the four screens on a
-// desk (Artem's site, Stepicon, Urbantiger, Moneta), never two of them
-// running. Beri Zaryad's return
-// closes the block, as asked: upright, after the Opus experiment it would
-// have made the one pair of a shape, so its phone stands on a wide stage,
-// the clip's own grey carried out to 4:3, the phone a touch taller than
-// the uprights' (on a phone the stage is square, below).
+// clip); the Dynamic Island concept went too, as asked. Four of the old case
+// cards' previews came back as mockups: Kritika's, Chums' and Alice's phones
+// and Urbantiger's monitor, Kritika's (the app as it is now) where an older
+// clip of it was. Thirteen, upright and wide strictly in turn, seven and
+// six, so no two of a shape follow each other down the column: no two
+// screens on a desk (Artem's site, Stepicon, Urbantiger, Moneta) and no two
+// light phones (the haggling concept, Chums, Kritika's stamp, Beri Zaryad)
+// either. The haggling concept opens the block, as asked (upright, ahead of
+// Kritika's wide clip, so the turn holds); then the design battle, as
+// chosen, Artem's site (the site the awards above are for) and the Opus
+// experiment, moved up from the end into the Dynamic Island concept's place
+// between Artem's site and Stepicon's. The two Kritika clips stand apart.
+// Beri Zaryad's return closes the block, as asked, upright after the 3D
+// loop (while the Dynamic Island concept was in, it was the one upright too
+// many for the turn, and stood on a wide stage, its grey carried out to 4:3).
 //
 // The filmed ones (the app in hand) and the 3D loop aside, every clip is a
 // render on a plain background, a warm grey with a vignette or white; those
 // backgrounds are brought to the case cards' #e6e6e7, flat, without the
 // devices' shadows (kept, they and the vignette's banding read as dirt round
 // the devices), the devices left as they were. A new render goes the same way
-// (scripts/recolor-random.py), or its background shows warmer. The Dynamic
-// Island concept came rendered on that grey, flat and with no shadow, and is
-// as it came. A phone that stands still on white (Beri Zaryad's return, the
-// haggling concept) goes by one mask of the phone for the whole clip
-// instead (on the haggling concept, the flood left the phone's bluish
-// shadow under it in blocks).
+// (scripts/recolor-random.py), or its background shows warmer. A phone that
+// stands still on white (Beri Zaryad's return, the haggling concept) goes by
+// one mask of the phone for the whole clip instead (on the haggling concept,
+// the flood left the phone's bluish shadow under it in blocks).
 export const collage: CollageItem[] = [
   {
     id: 'haggling',
@@ -114,14 +111,14 @@ export const collage: CollageItem[] = [
     },
   },
   {
-    id: 'island-drop',
-    title: 'Dynamic Island concept',
+    id: 'opus-experiment',
+    title: 'Quick experiment with Opus 5.5',
     video: {
-      src: '/random/island-drop.mp4', // islanddrop_v20_static_grey_x.mp4 as it came, on the cards' grey, 1080×1350 (4:5), 60fps, no audio
-      poster: '/random/island-drop.webp',
-      width: 1080,
-      height: 1350,
-      alt: 'An iPhone home screen: a screenshot of the Wabi app is flung up into the Dynamic Island, which opens into a glowing card with the app’s name and a Get button; the app downloads in the island and its icon lands on the home screen',
+      src: '/random/opus-experiment.mp4', // D4OzCiDYGSrnN6HD.mp4, 960×1200 (4:5), 60fps, no audio
+      poster: '/random/opus-experiment.webp',
+      width: 960,
+      height: 1200,
+      alt: 'A reward screen on an iPhone: hold to unlock, and a chrome drop bursts into a star',
     },
   },
   {
@@ -220,32 +217,16 @@ export const collage: CollageItem[] = [
     },
   },
   {
-    id: 'opus-experiment',
-    title: 'Quick experiment with Opus 5.5',
-    video: {
-      src: '/random/opus-experiment.mp4', // D4OzCiDYGSrnN6HD.mp4, 960×1200 (4:5), 60fps, no audio
-      poster: '/random/opus-experiment.webp',
-      width: 960,
-      height: 1200,
-      alt: 'A reward screen on an iPhone: hold to unlock, and a chrome drop bursts into a star',
-    },
-  },
-  {
     id: 'beri-zaryad-return',
     title: 'Beri Zaryad, returning a powerbank',
     video: {
       // The case's 03-return.mp4, its white stage the cards' grey (one mask
-      // of the phone for the whole clip), 1080×1350, carried out to 1800×1350
-      // (4:3) with that grey, 60fps, no audio.
+      // of the phone for the whole clip), 1080×1350 (4:5), 60fps, no audio.
       src: '/random/beri-zaryad-return.mp4',
       poster: '/random/beri-zaryad-return.webp',
-      width: 1800,
+      width: 1080,
       height: 1350,
       alt: 'Beri Zaryad on an iPhone: finishing the rent at a bonus station, the code, the return, five stars for the rent and the 15% discount on the next one',
-      // On a phone, square: at its own 4:5 it made a pair with the Opus
-      // experiment's card, at 4:3 its phone came out three fifths of the
-      // others'; square, it is four fifths of theirs.
-      phoneAspect: '1 / 1',
     },
   },
 ];
