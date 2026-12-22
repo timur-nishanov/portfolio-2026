@@ -222,10 +222,23 @@ function Balls() {
     // against a wall sits straight on the one under it, a whole ball higher,
     // and on a short screen the heap came up over the words' last line (the
     // address). There each row is counted a whole ball tall.
+    //   Where three abreast across the screen alone would be smaller than
+    // the room under the words takes (a phone held upright, the words a
+    // third of the way down), their floor runs on past the screen's sides,
+    // three balls wide (--spill, outro.css), up to a tenth of the screen
+    // each way, the logos of the two at its ends still in view; and they are
+    // as big as that room allows, the heap clear of the words however it
+    // comes to rest. Dropped in, it mostly nests, 1 + √3/2 balls tall, and
+    // stands clear of the last line as above; but a ball may come to rest by
+    // a wall instead (now and then as they drop in, more often thrown back),
+    // on the one in the hollow next to it, the other hollow left empty: a
+    // third row, 1 + √3 balls tall, that may come up to the last line but
+    // not over it.
     const fit = () => {
       const section = stage.parentElement;
       if (!section) return;
       stage.style.removeProperty('--ball');
+      stage.style.removeProperty('--spill');
       const w = stage.clientWidth;
       let words = 0;
       let wide = 0;
@@ -242,8 +255,20 @@ function Balls() {
         if (reduced) return rows * d + (rows - 1) * gap;
         return d * (1 + (rows - 1) * (perRow <= 2 ? 1 : Math.sqrt(3) / 2));
       };
-      let d = Math.floor(els[0].offsetWidth);
+      const most = Math.floor(els[0].offsetWidth);
+      let d = most;
       while (d > MIN_BALL && tall(d) > room) d--;
+      if (!reduced) {
+        const nested = 1 + Math.sqrt(3) / 2;
+        const wedged = 1 + Math.sqrt(3);
+        let big = Math.min(most, Math.floor((w * 1.2) / 3));
+        while (big > d && (big * nested > room || big * wedged > room + CLEARANCE)) big--;
+        if (big > d) {
+          d = big;
+          // A pixel to spare: three abreast fit in it, not wedged in.
+          stage.style.setProperty('--spill', `${(3 * d + 1 - w) / 2}px`);
+        }
+      }
       stage.style.setProperty('--ball', `${d}px`);
     };
     fit();
@@ -663,7 +688,10 @@ function Balls() {
       },
       { threshold: [0, 0.75] },
     );
-    io.observe(stage);
+    // The section, not the stage: on a phone the stage may run on past the
+    // screen's sides (fit), and then no more than five sixths of it are ever
+    // in view.
+    io.observe(stage.parentElement ?? stage);
     // The keyboard: a Tab onto a ball still parked above the stage (the
     // screen not yet three quarters in view) had the browser scroll up to
     // where the ball waits, out of sight, five presses in a row. The screen
@@ -687,7 +715,8 @@ function Balls() {
       if (running) wake();
     };
     const ro = new ResizeObserver(refit);
-    ro.observe(stage);
+    // The section, not the stage, whose width fit() itself may change.
+    ro.observe(stage.parentElement ?? stage);
     document.fonts?.ready
       .then(() => {
         if (!gone) refit();

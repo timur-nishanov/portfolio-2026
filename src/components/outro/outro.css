@@ -45,13 +45,20 @@
    its bottom, three on the floor and two on top of them: on a wide
    screen a little more than a quarter of it each, too big for four abreast,
    the two on top round the words and partly over them; on a phone a third
-   of it each. --ball is the most a ball may be (on a wide screen up to half
-   its height); on a phone Outro's sim brings it down to what the room under
-   the words allows. */
+   of it each, or of a floor that runs on past its sides, where the room
+   under the words takes bigger balls than three across it (--spill, as
+   far as Outro's sim takes it, the section cutting them off there,
+   sideways only: the glass still reaches up over the page above). --ball
+   is the most a ball may be (on a wide screen up to half its height); on
+   a phone Outro's sim brings it down to what the room under the words
+   allows. */
+.outro {
+  overflow-x: clip;
+}
 .outro__stage {
   --ball: min(26vw / var(--site-zoom, 1), 50svh / var(--site-zoom, 1));
   position: absolute;
-  inset: 0;
+  inset: 0 calc(var(--spill, 0px) * -1);
   overflow: hidden;
   pointer-events: none;
 }
