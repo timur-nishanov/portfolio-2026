@@ -38,29 +38,46 @@ export type CollageItem = {
 // clip); the Dynamic Island concept went too, as asked. Four of the old case
 // cards' previews came back as mockups: Kritika's, Chums' and Alice's phones
 // and Urbantiger's monitor, Kritika's (the app as it is now) where an older
-// clip of it was. Thirteen, upright and wide strictly in turn, seven and
-// six, so no two of a shape follow each other down the column: no two
-// screens on a desk (Artem's site, Stepicon, Urbantiger, Moneta) and no two
+// clip of it was. Fourteen, wide and upright strictly in turn, seven of
+// each, so no two of a shape follow each other down the column: no two
+// sites (Alt's, Artem's, Stepicon's, Urbantiger's, Moneta's) and no two
 // light phones (the haggling concept, Chums, Kritika's stamp, Beri Zaryad)
-// either. The haggling concept opens the block, as asked (upright, ahead of
-// Kritika's wide clip, so the turn holds); then the design battle, as
-// chosen, Artem's site (the site the awards above are for) and the Opus
-// experiment, moved up from the end into the Dynamic Island concept's place
+// either. Alt's site opens the block, wide, as it came: a plain recording
+// of the page, with no stage round it, as asked. The haggling concept,
+// asked for up top, comes under it, ahead of Kritika's wide clip; then the
+// design battle, as chosen, Artem's site (the site the awards above are
+// for) and the Opus experiment, in the Dynamic Island concept's old place
 // between Artem's site and Stepicon's. The two Kritika clips stand apart.
 // Beri Zaryad's return closes the block, as asked, upright after the 3D
 // loop (while the Dynamic Island concept was in, it was the one upright too
 // many for the turn, and stood on a wide stage, its grey carried out to 4:3).
 //
-// The filmed ones (the app in hand) and the 3D loop aside, every clip is a
-// render on a plain background, a warm grey with a vignette or white; those
-// backgrounds are brought to the case cards' #e6e6e7, flat, without the
-// devices' shadows (kept, they and the vignette's banding read as dirt round
-// the devices), the devices left as they were. A new render goes the same way
-// (scripts/recolor-random.py), or its background shows warmer. A phone that
-// stands still on white (Beri Zaryad's return, the haggling concept) goes by
-// one mask of the phone for the whole clip instead (on the haggling concept,
-// the flood left the phone's bluish shadow under it in blocks).
+// Alt's site, the filmed ones (the app in hand) and the 3D loop aside,
+// every clip is a render on a plain background, a warm grey with a vignette
+// or white; those backgrounds are brought to the case cards' #e6e6e7, flat,
+// without the devices' shadows (kept, they and the vignette's banding read
+// as dirt round the devices), the devices left as they were. A new render
+// goes the same way (scripts/recolor-random.py), or its background shows
+// warmer. A phone that stands still on white (Beri Zaryad's return, the
+// haggling concept) goes by one mask of the phone for the whole clip
+// instead (on the haggling concept, the flood left the phone's bluish
+// shadow under it in blocks).
 export const collage: CollageItem[] = [
+  {
+    id: 'alt',
+    title: 'Alt landing page',
+    video: {
+      // 2a38c805…7b.mp4 as it came, its frames untouched (only the file's
+      // metadata dropped): 1280×800 (16:10), 60fps, no audio, its last frame
+      // running into its first. Encoded again at CRF 20 to 23 it came out
+      // 7.5 to 10.4MB, to the 5.2 it is.
+      src: '/random/alt-site.mp4',
+      poster: '/random/alt-site.webp',
+      width: 1280,
+      height: 800,
+      alt: 'The Alt site: an eye’s iris, its fibres turning into lines of tiny text round the pupil, where “Alt text for your whole website” and a Get Alt button sit. The cursor stirs the lines back into the iris’s colours, the Product menu opens on Write, Review, Translate and Monitor, and the page scrolls on to “AI agents read your site and skip the pictures. Alt looks at every image and writes down what it sees.”, lit up word by word, before the iris comes back',
+    },
+  },
   {
     id: 'haggling',
     title: 'Haggling concept',
