@@ -25,6 +25,10 @@
 .rc__item[data-shape='upright'] {
   width: min(36vw, 70svh);
 }
+/* A square one: as tall as an upright one. */
+.rc__item[data-shape='square'] {
+  width: min(45vw, 87.5svh);
+}
 .rc__item + .rc__item {
   margin-top: clamp(140px, 15vw, 260px);
 }
@@ -49,7 +53,8 @@
 .rc__item {
   --drift: 0.035;
 }
-.rc__item[data-shape='upright'] {
+.rc__item[data-shape='upright'],
+.rc__item[data-shape='square'] {
   --drift: 0.075;
 }
 .rc__card {
@@ -134,7 +139,8 @@
     padding: 96px 0 120px;
   }
   .rc__item,
-  .rc__item[data-shape='upright'] {
+  .rc__item[data-shape='upright'],
+  .rc__item[data-shape='square'] {
     width: auto;
     margin-right: var(--gutter);
     margin-left: var(--gutter);

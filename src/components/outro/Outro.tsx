@@ -38,6 +38,13 @@ const CLEARANCE = 28; // px
 const MIN_BALL = 64; // px
 // The gap between balls laid out at rest (reduced motion).
 const REST_GAP = 12; // px
+// A ball partly past the screen's side still shows its logo, two fifths of
+// it wide (outro.css), this far in from the edge.
+const LOGO_EDGE = 14; // px
+// The widest floor, in balls, for five as on a die (fit). Wider, the two on
+// top come down almost on to the two at the bottom, and one of them may
+// balance on the middle ball instead; from 1 + √3 on it stays there.
+const DIE_FLOOR = 2.65;
 
 // --- physics ------------------------------------------------------------------
 // Balls of glass: they knock and spring apart, slide off one another and roll
@@ -75,16 +82,21 @@ const BALL_FRICTION = 0.1;
 // with another leaning on it rolls aside and lets it down, if there is room.
 const FLOOR_GRIP = 0.94;
 const FLOOR_FRICTION = 0.07;
-// What is left of a ball's speed in the air after a second.
-const AIR = 0.95;
-// Steps a frame: even a hard throw moves a ball well under its radius a step.
-const SUBSTEPS = 4;
+// A step of the sim: four to a frame at 60Hz, so even a hard throw moves a
+// ball well under its radius in one. The same on every screen, whatever its
+// refresh rate: a drop then plays out exactly as it was rehearsed (cast).
+const STEP = 1 / 240; // s
+// What is left of a ball's speed after a step in the air: 0.95 of it a second.
+const AIR = 0.95 ** STEP;
 const MAX_THROW = 2600;
 // The knock that rings: only real ones, not grazes or settling.
 const CHIME_MIN = 320; // px/s
 // At rest: every ball within a pixel of one spot for this long. The loop then
 // parks itself until a grab, a resize or a fresh drop.
 const QUIET_S = 0.6;
+// A rehearsed drop has this long to come to rest, and this many are tried.
+const REHEARSAL_S = 7;
+const TAKES = 40;
 
 type Body = {
   x: number;
@@ -100,6 +112,9 @@ type Body = {
   quietT: number;
   px: number;
   py: number;
+  /** Where it is drawn (paint). */
+  sx: number;
+  sy: number;
   /** Wholly on the stage since it dropped in: off the top of the screen from
    *  then on, it is pulled back harder (ABOVE_PULL). Its drop in is plain
    *  gravity. */
@@ -222,23 +237,24 @@ function Balls() {
     // against a wall sits straight on the one under it, a whole ball higher,
     // and on a short screen the heap came up over the words' last line (the
     // address). There each row is counted a whole ball tall.
-    //   Where three abreast across the screen alone would be smaller than
-    // the room under the words takes (a phone held upright, the words a
-    // third of the way down), their floor runs on past the screen's sides,
-    // three balls wide (--spill, outro.css), up to a tenth of the screen
-    // each way, the logos of the two at its ends still in view; and they are
-    // as big as that room allows, the heap clear of the words however it
-    // comes to rest. Dropped in, it mostly nests, 1 + √3/2 balls tall, and
-    // stands clear of the last line as above; but a ball may come to rest by
-    // a wall instead (now and then as they drop in, more often thrown back),
-    // on the one in the hollow next to it, the other hollow left empty: a
-    // third row, 1 + √3 balls tall, that may come up to the last line but
-    // not over it.
+    //   That left them small on a phone held upright. There the floor may run
+    // on past the screen's sides (--spill, outro.css), as far as the balls
+    // at its ends still show their logos, and the balls take the biggest
+    // size at which one of two heaps stands clear of the last line: three on
+    // the floor and two in the hollows between them, 1 + √3/2 balls tall; or
+    // five as on a die, two on the floor at its ends, one held up between
+    // them and two on that one, by the sides, the lower the wider the floor.
+    // Most phones take the second, a ball nearly half the screen wide; a
+    // short one takes the first. Left to chance the five come to rest higher
+    // three times in five, a ball over the words; so a drop is rehearsed
+    // before it is played, and only one that settles under the line is (cast).
+    let line = -Infinity;
     const fit = () => {
       const section = stage.parentElement;
       if (!section) return;
       stage.style.removeProperty('--ball');
       stage.style.removeProperty('--spill');
+      line = -Infinity;
       const w = stage.clientWidth;
       let words = 0;
       let wide = 0;
@@ -247,6 +263,7 @@ function Balls() {
         wide = Math.max(wide, p.offsetWidth);
       });
       if (!reduced && (w - wide) / 2 >= els[0].offsetWidth) return;
+      line = words + CLEARANCE / 2;
       const room = stage.clientHeight - words - CLEARANCE;
       const tall = (d: number) => {
         const gap = reduced ? REST_GAP : 0;
@@ -258,16 +275,18 @@ function Balls() {
       const most = Math.floor(els[0].offsetWidth);
       let d = most;
       while (d > MIN_BALL && tall(d) > room) d--;
-      if (!reduced) {
-        const nested = 1 + Math.sqrt(3) / 2;
-        const wedged = 1 + Math.sqrt(3);
-        let big = Math.min(most, Math.floor((w * 1.2) / 3));
-        while (big > d && (big * nested > room || big * wedged > room + CLEARANCE)) big--;
-        if (big > d) {
-          d = big;
-          // A pixel to spare: three abreast fit in it, not wedged in.
-          stage.style.setProperty('--spill', `${(3 * d + 1 - w) / 2}px`);
-        }
+      for (let big = most; big > d && !reduced; big--) {
+        const past = 0.3 * big - LOGO_EDGE;
+        // A pixel to spare: three abreast fit in it, not wedged in.
+        const three = 3 * big + 1;
+        const die = Math.min(w + 2 * past, DIE_FLOOR * big);
+        const apart = (die - big) / 2;
+        let floor = 0;
+        if (three <= w + 2 * past && big * (1 + Math.sqrt(3) / 2) <= room) floor = three;
+        else if (die >= w && big + 2 * Math.sqrt(big * big - apart * apart) <= room) floor = die;
+        if (floor < w) continue;
+        d = big;
+        stage.style.setProperty('--spill', `${((floor - w) / 2).toFixed(2)}px`);
       }
       stage.style.setProperty('--ball', `${d}px`);
     };
@@ -281,17 +300,20 @@ function Balls() {
         const r = el.offsetWidth / 2;
         if (initial || !bodies[i]) {
           const d = DROPS[i % DROPS.length];
+          // No two drops alike: a little either way in where and when.
           bodies[i] = {
-            x: r + (W - 2 * r) * d.slot - d.drift * 0.5,
+            x: r + (W - 2 * r) * d.slot - d.drift * 0.5 + (Math.random() - 0.5) * r * 0.4,
             y: -r * (1 + d.lift),
             vx: d.drift * zi,
             vy: 0,
             r,
-            wait: d.delay,
+            wait: d.delay + Math.random() * 0.08,
             bounce: d.bounce,
             quietT: 0,
             px: 0,
             py: 0,
+            sx: 0,
+            sy: 0,
             entered: false,
           };
         } else {
@@ -326,12 +348,17 @@ function Balls() {
     layout(true);
     if (reduced) rest();
 
+    let rehearsing = false;
     const chime = (b: Body, speed: number) => {
+      if (rehearsing) return;
       playChime(speed / zi / 520, clamp((b.x / W) * 2 - 1, -0.8, 0.8), {
         pitch: clamp(150 / (b.r / zi), 0.4, 0.85),
         level: 0.55,
       });
     };
+
+    // The ball the pointer holds, if any (below).
+    let dragging = -1;
 
     // --- the glass ---------------------------------------------------------
     // Each ball reads the page (the words) where it is, and carries its logo
@@ -372,14 +399,21 @@ function Balls() {
         // canvas: in the room above the stage it would hang in the air, over
         // the page above.
         const out = !reduced && (!running || b.wait > 0);
-        view!.set(i, b.x, out ? -4 * b.r : b.y + above, b.r, b.x, b.y, [i * cell + cell / 2, cell / 2]);
+        view!.set(i, b.sx, out ? -4 * b.r : b.sy + above, b.r, b.sx, b.sy, [i * cell + cell / 2, cell / 2]);
       });
       view.render();
     };
+    // Time the sim has yet to step through, less than a STEP of it.
+    let spare = 0;
     const paint = () => {
       bodies.forEach((b, i) => {
+        // Carried on through the spare time, so that it moves evenly on a
+        // screen whose frames are no whole number of steps.
+        const on = i === dragging || b.wait > 0 ? 0 : spare;
+        b.sx = on ? clamp(b.x + b.vx * on, b.r, Math.max(b.r, W - b.r)) : b.x;
+        b.sy = on ? Math.min(b.y + b.vy * on, H - b.r) : b.y;
         const half = els[i].offsetWidth / 2;
-        els[i].style.transform = `translate3d(${(b.x - half).toFixed(2)}px, ${(b.y - half).toFixed(2)}px, 0)`;
+        els[i].style.transform = `translate3d(${(b.sx - half).toFixed(2)}px, ${(b.sy - half).toFixed(2)}px, 0)`;
       });
       glass();
     };
@@ -445,7 +479,6 @@ function Balls() {
     }
 
     // --- grab / throw (only while the pointer is held down on a ball) -------
-    let dragging = -1;
     let lastPX = 0;
     let lastPY = 0;
     let lastT = 0;
@@ -536,20 +569,25 @@ function Balls() {
     // --- loop ---------------------------------------------------------------
     let raf = 0;
     let last = performance.now();
+    // Whether a ball has gone off the top of the screen again (tick).
+    let flew = false;
 
-    // One step of the sim, dt seconds long.
-    const tick = (dt: number) => {
-      const air = AIR ** dt;
+    // One step of the sim.
+    const tick = () => {
       for (let i = 0; i < bodies.length; i++) {
         const b = bodies[i];
+        // Held above the stage until its own delay has run out, so that they
+        // arrive out of step.
+        if (b.wait > 0) b.wait -= STEP;
         if (i === dragging || b.wait > 0) continue;
         if (!b.entered && b.y >= b.r) b.entered = true;
-        const pull = b.entered && b.y < sky - b.r ? ABOVE_PULL : 1;
-        b.vy += GRAVITY * pull * zi * dt;
-        b.vx *= air;
-        b.vy *= air;
-        b.x += b.vx * dt;
-        b.y += b.vy * dt;
+        const gone = b.entered && b.y < sky - b.r;
+        if (gone) flew = true;
+        b.vy += GRAVITY * (gone ? ABOVE_PULL : 1) * zi * STEP;
+        b.vx *= AIR;
+        b.vy *= AIR;
+        b.x += b.vx * STEP;
+        b.y += b.vy * STEP;
       }
 
       // Ball against ball: pushed apart, then the knock along the line between
@@ -564,7 +602,7 @@ function Balls() {
           if (a.wait > 0 || b.wait > 0) continue;
           const dx = b.x - a.x;
           const dy = b.y - a.y;
-          const d = Math.hypot(dx, dy);
+          const d = Math.sqrt(dx * dx + dy * dy);
           const min = a.r + b.r;
           if (d === 0 || d >= min) continue;
           const ia = i === dragging ? 0 : 1;
@@ -628,31 +666,72 @@ function Balls() {
       }
     };
 
-    const step = (now: number) => {
-      const frame = Math.min((now - last) / 1000, 1 / 30);
-      last = now;
-      // Held above the stage until the screen is in view and their own delays
-      // have run out, so they arrive out of step.
-      if (running) {
-        sky = -stage.getBoundingClientRect().top * zi;
-        for (const b of bodies) if (b.wait > 0) b.wait -= frame;
-        for (let s = 0; s < SUBSTEPS; s++) tick(frame / SUBSTEPS);
-      }
-      paint();
-
-      // At rest once every ball has kept within a pixel of one spot for a
-      // while: the loop then parks itself.
-      let moving = dragging >= 0;
+    // Whether every ball has kept within a pixel of one spot for a while,
+    // `dt` seconds on from the last time it was asked.
+    const resting = (dt: number) => {
+      let still = true;
       bodies.forEach((b, i) => {
         if (b.wait > 0 || i === dragging || Math.hypot(b.x - b.px, b.y - b.py) > zi) {
           b.px = b.x;
           b.py = b.y;
           b.quietT = 0;
         } else {
-          b.quietT += frame;
+          b.quietT += dt;
         }
-        if (b.quietT < QUIET_S) moving = true;
+        if (b.quietT < QUIET_S) still = false;
       });
+      return still;
+    };
+
+    // A drop played through unseen and unheard: whether its heap comes to
+    // rest under the line, in time, no ball going off the top on the way
+    // (where it would be pulled back by how far the page is scrolled just
+    // then, and the drop not play out as rehearsed).
+    const rehearse = () => {
+      rehearsing = true;
+      flew = false;
+      sky = 0;
+      let still = false;
+      for (let t = 0; t < REHEARSAL_S && !still && !flew; t += STEP) {
+        tick();
+        still = resting(STEP);
+      }
+      rehearsing = false;
+      return still && !flew && bodies.every((b) => b.y - b.r >= line);
+    };
+    // The drop about to be played, `below` the stage's top being that far
+    // down the screen: the first take that comes to rest as it should, or
+    // the last one if none does. It then plays out the same, step for step,
+    // unless a ball is caught on the way.
+    const cast = (below: number) => {
+      for (let take = 1; take <= TAKES; take++) {
+        layout(true);
+        // They start above the top of the screen rather than the stage's,
+        // which is lower wherever the screen shows some of the page above
+        // it: the glass has room there, and a ball would come into sight
+        // already in the air.
+        for (const b of bodies) b.y -= below;
+        // Where they may lie on the words, any heap will do.
+        if (line === -Infinity || take === TAKES) return;
+        const start = bodies.map((b) => ({ ...b }));
+        const good = rehearse();
+        bodies.forEach((b, i) => Object.assign(b, start[i]));
+        if (good) return;
+      }
+    };
+
+    const step = (now: number) => {
+      const frame = Math.min((now - last) / 1000, 1 / 30);
+      last = now;
+      // Not before the screen is in view.
+      if (running) {
+        sky = -stage.getBoundingClientRect().top * zi;
+        for (spare += frame; spare >= STEP; spare -= STEP) tick();
+      }
+      paint();
+
+      // At rest, the loop parks itself.
+      const moving = !resting(frame) || dragging >= 0;
       if (!moving) for (const b of bodies) b.vx = b.vy = 0;
       // Off screen, it waits for the next reveal.
       raf = moving && running ? requestAnimationFrame(step) : 0;
@@ -670,12 +749,8 @@ function Balls() {
       ([entry]) => {
         if (reduced) return;
         if (entry.intersectionRatio >= 0.75 && !running) {
-          // They start above the top of the screen rather than the stage's,
-          // which is lower wherever the screen shows some of the page above
-          // it: the glass has room there, and a ball would come into sight
-          // already in the air.
-          const below = Math.max(0, entry.boundingClientRect.top * zi);
-          for (const b of bodies) if (!b.entered) b.y -= below;
+          cast(Math.max(0, entry.boundingClientRect.top * zi));
+          spare = 0;
           running = true;
           wake();
         } else if (!entry.isIntersecting && running && dragging < 0) {

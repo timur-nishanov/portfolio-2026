@@ -35,22 +35,21 @@ export type CollageItem = {
 // The strongest clips only: the two posters went, and with them the clips
 // that read as plain screens or said again what another one says (Beri
 // Zaryad's two map flows, Chums' welcome, Cedro's streak, the third Kritika
-// clip); the Dynamic Island concept went too, as asked. Four of the old case
-// cards' previews came back as mockups: Kritika's, Chums' and Alice's phones
-// and Urbantiger's monitor, Kritika's (the app as it is now) where an older
-// clip of it was. Fourteen, wide and upright strictly in turn, seven of
-// each, so no two of a shape follow each other down the column: no two
-// sites (Alt's, Artem's, Stepicon's, Urbantiger's, Moneta's) and no two
-// light phones (the haggling concept, Chums, Kritika's stamp, Beri Zaryad)
-// either. Alt's site opens the block, wide, as it came: a plain recording
-// of the page, with no stage round it, as asked. The haggling concept,
-// asked for up top, comes under it, ahead of Kritika's wide clip; then the
-// design battle, as chosen, Artem's site (the site the awards above are
-// for) and the Opus experiment, in the Dynamic Island concept's old place
-// between Artem's site and Stepicon's. The two Kritika clips stand apart.
-// Beri Zaryad's return closes the block, as asked, upright after the 3D
-// loop (while the Dynamic Island concept was in, it was the one upright too
-// many for the turn, and stood on a wide stage, its grey carried out to 4:3).
+// clip); the Dynamic Island concept went too, as asked. Three of the old
+// case cards' previews came back as mockups: Chums' and Alice's phones and
+// Urbantiger's monitor. Fourteen, wide and tall strictly in turn, seven of
+// each (the tall ones 4:5, Kritika's first a square as tall), so no two of
+// a shape follow each other down the column: no two sites (Alt's, Artem's,
+// Stepicon's, Urbantiger's, Moneta's) and no two light phones (Kritika's,
+// the haggling concept, Chums, Beri Zaryad) either. Alt's site opens the
+// block, wide, as it came: a plain recording of the page, with no stage
+// round it, as asked. Kritika's collecting comes next, asked for high up,
+// in place of a mockup of the same further down (the case card's preview);
+// then Artem's site (the site the awards above are for), the haggling
+// concept, asked for up top too, and Kritika again, filmed on a phone, three
+// down from the first; then the design battle, as chosen, and the Opus
+// experiment between Stepicon's site and Urbantiger's. Beri Zaryad's return
+// closes the block, as asked, upright after the 3D loop.
 //
 // Alt's site, the filmed ones (the app in hand) and the 3D loop aside,
 // every clip is a render on a plain background, a warm grey with a vignette
@@ -61,7 +60,9 @@ export type CollageItem = {
 // warmer. A phone that stands still on white (Beri Zaryad's return, the
 // haggling concept) goes by one mask of the phone for the whole clip
 // instead (on the haggling concept, the flood left the phone's bluish
-// shadow under it in blocks).
+// shadow under it in blocks); one that is zoomed in on (Kritika's), by one
+// outline of the phone carried along with it (there the flood took the
+// phone's white screen too).
 export const collage: CollageItem[] = [
   {
     id: 'alt',
@@ -76,6 +77,32 @@ export const collage: CollageItem[] = [
       width: 1280,
       height: 800,
       alt: 'The Alt site: an eye’s iris, its fibres turning into lines of tiny text round the pupil, where “Alt text for your whole website” and a Get Alt button sit. The cursor stirs the lines back into the iris’s colours, the Product menu opens on Write, Review, Translate and Monitor, and the page scrolls on to “AI agents read your site and skip the pictures. Alt looks at every image and writes down what it sees.”, lit up word by word, before the iris comes back',
+    },
+  },
+  {
+    id: 'kritika-collect',
+    title: 'Kritika, a film review app I’m building in SwiftUI',
+    video: {
+      // 7085d8a7…88.mp4, an iPhone on a light stage, zoomed in on and out
+      // again, 1080×1080, the stage the cards' grey and the phone's shadow
+      // gone (its outline, buttons and all, carried from frame to frame),
+      // 60fps, CRF 20, no audio.
+      src: '/random/kritika-collect.mp4',
+      poster: '/random/kritika-collect.webp',
+      width: 1080,
+      height: 1080,
+      alt: 'Kritika on an iPhone: the page of a film, Chimera, its ratings and a review. Up close, the film’s stamp is peeled off the page and flies up into a pill that says “Added to Collection”, hearts burst out of the pill, and the stamp is back in its place',
+    },
+  },
+  {
+    id: 'artem',
+    title: 'Artem Shcherbakov’s site',
+    video: {
+      src: '/random/artem-site.mp4', // artem_404_1600x1200_60.mp4, 1600×1200 (4:3), 60fps, no audio
+      poster: '/random/artem-site.webp',
+      width: 1600,
+      height: 1200,
+      alt: 'The artemartemartem.com 404 page in a browser: “page not found” inks in, and cut-out heads trail the cursor across it',
     },
   },
   {
@@ -95,13 +122,13 @@ export const collage: CollageItem[] = [
   },
   {
     id: 'kritika',
-    title: 'Kritika, a film review app I’m building in SwiftUI',
+    title: 'Kritika, running on an iPhone',
     video: {
       src: '/random/kritika.mp4', // C0418.mp4, unsqueezed to 1400×978, no audio
       poster: '/random/kritika.webp',
       width: 1400,
       height: 978,
-      alt: 'Kritika on an iPhone: a film page with its ratings',
+      alt: 'Kritika on an iPhone in the hand: from the list of reviews to a film’s page, its stamp pulled off into the collection',
     },
   },
   {
@@ -114,28 +141,6 @@ export const collage: CollageItem[] = [
       width: 678,
       height: 848,
       alt: 'A phone on a wooden table: the semifinals of a design battle, a countdown to the final, a live duel at 128 votes and its brief; then “who wins?”, two onboarding screens swiped between, and a vote',
-    },
-  },
-  {
-    id: 'artem',
-    title: 'Artem Shcherbakov’s site',
-    video: {
-      src: '/random/artem-site.mp4', // artem_404_1600x1200_60.mp4, 1600×1200 (4:3), 60fps, no audio
-      poster: '/random/artem-site.webp',
-      width: 1600,
-      height: 1200,
-      alt: 'The artemartemartem.com 404 page in a browser: “page not found” inks in, and cut-out heads trail the cursor across it',
-    },
-  },
-  {
-    id: 'opus-experiment',
-    title: 'Quick experiment with Opus 5.5',
-    video: {
-      src: '/random/opus-experiment.mp4', // D4OzCiDYGSrnN6HD.mp4, 960×1200 (4:5), 60fps, no audio
-      poster: '/random/opus-experiment.webp',
-      width: 960,
-      height: 1200,
-      alt: 'A reward screen on an iPhone: hold to unlock, and a chrome drop bursts into a star',
     },
   },
   {
@@ -153,17 +158,14 @@ export const collage: CollageItem[] = [
     },
   },
   {
-    id: 'chums',
-    title: 'Chums, a Web3 messenger',
-    mockup: {
-      device: 'phone',
-      screen: {
-        framed: true,
-        type: 'video',
-        src: assets.chumsCaseVideo,
-        poster: assets.chumsCasePoster,
-        alt: 'Chums messenger: the chat list and a conversation',
-      },
+    id: 'opus-experiment',
+    title: 'Quick experiment with Opus 5.5',
+    video: {
+      src: '/random/opus-experiment.mp4', // D4OzCiDYGSrnN6HD.mp4, 960×1200 (4:5), 60fps, no audio
+      poster: '/random/opus-experiment.webp',
+      width: 960,
+      height: 1200,
+      alt: 'A reward screen on an iPhone: hold to unlock, and a chrome drop bursts into a star',
     },
   },
   {
@@ -181,18 +183,16 @@ export const collage: CollageItem[] = [
     },
   },
   {
-    // The case card's preview: the app as it is now, where the clip of a
-    // review being added that stood here showed it as it was.
-    id: 'kritika-stamp',
-    title: 'Kritika, peeling a stamp',
+    id: 'chums',
+    title: 'Chums, a Web3 messenger',
     mockup: {
       device: 'phone',
       screen: {
         framed: true,
         type: 'video',
-        src: assets.kritikaCaseVideo,
-        poster: assets.kritikaCasePoster,
-        alt: 'Kritika: peeling a film’s stamp into the collection, then opening the collection',
+        src: assets.chumsCaseVideo,
+        poster: assets.chumsCasePoster,
+        alt: 'Chums messenger: the chat list and a conversation',
       },
     },
   },

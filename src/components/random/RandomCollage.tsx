@@ -56,11 +56,14 @@ function Mockup({ mockup }: { mockup: CollageMockup }) {
     phone, where 16:9 left the monitor small (as the iMacs' phoneAspect). */
 const STAGE = { phone: { ar: '4 / 5', phone: undefined }, monitor: { ar: '16 / 9', phone: '4 / 3' } };
 
+/** Wide, upright, or square, by its sides. */
+const shapeOf = (width: number, height: number) => (height > width ? 'upright' : height === width ? 'square' : 'wide');
+
 // How far each card lags behind the page each way while it crosses the
-// screen, as a share of the screen's height: the upright ones more than the
+// screen, as a share of the screen's height: the tall ones more than the
 // wide ones, so the cards drift a little against each other. The same
 // numbers are in random-collage.css (--drift).
-const DRIFT = { wide: 0.035, upright: 0.075 };
+const DRIFT = { wide: 0.035, tall: 0.075 };
 
 /**
  * The Playground (#playground, the menu's "Playground"; it was Random): one
@@ -112,7 +115,7 @@ export function RandomCollage() {
           if (r.top + r.height < -vh * 0.2 || r.top > vh * 1.2) return;
           // -1 as the item comes in at the bottom, 1 as it leaves at the top.
           const t = Math.max(-1, Math.min(1, (2 * (vh - r.top)) / (vh + r.height) - 1));
-          const drift = DRIFT[item.dataset.shape === 'upright' ? 'upright' : 'wide'];
+          const drift = DRIFT[item.dataset.shape === 'wide' ? 'wide' : 'tall'];
           const transform = `translate3d(0, ${(t * drift * vh).toFixed(1)}px, 0)`;
           if (transform === drawn[i]) return;
           drawn[i] = transform;
@@ -157,14 +160,14 @@ export function RandomCollage() {
               ? {
                   ar: `${item.video.width} / ${item.video.height}`,
                   phone: item.video.phoneAspect,
-                  upright: item.video.height > item.video.width,
+                  shape: shapeOf(item.video.width, item.video.height),
                 }
-              : { ...STAGE[item.mockup.device], upright: item.mockup.device === 'phone' };
+              : { ...STAGE[item.mockup.device], shape: item.mockup.device === 'phone' ? 'upright' : 'wide' };
           return (
             <li
               key={item.id}
               className="rc__item"
-              data-shape={box.upright ? 'upright' : 'wide'}
+              data-shape={box.shape}
               data-size={item.small ? 'small' : undefined}
             >
               <div className="rc__card">
