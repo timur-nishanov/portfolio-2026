@@ -42,16 +42,15 @@
 
 /* --- the balls -------------------------------------------------------------- */
 /* The stage is the whole screen; the balls fall in from above and rest on
-   its bottom, three on the floor and two on top of them: on a wide
-   screen a little more than a quarter of it each, too big for four abreast,
-   the two on top round the words and partly over them; on a phone a third
-   of it each, or of a floor that runs on past its sides, where the room
-   under the words takes bigger balls than three across it (--spill, as
-   far as Outro's sim takes it, the section cutting them off there,
-   sideways only: the glass still reaches up over the page above). --ball
-   is the most a ball may be (on a wide screen up to half its height); on
-   a phone Outro's sim brings it down to what the room under the words
-   allows. */
+   its bottom: on a wide screen three on the floor and two on top of them, a
+   little more than a quarter of it each, too big for four abreast, the two
+   on top round the words and partly over them; on a phone held upright
+   nearly half of it each, five as on a die, under the words. There the
+   floor runs on past the screen's sides (--spill, as far as Outro's sim
+   takes it), the section cutting the balls off, sideways only: the glass
+   still reaches up over the page above. --ball is the most a ball may be
+   (on a wide screen up to half its height); on a phone Outro's sim brings
+   it down to what the room under the words allows. */
 .outro {
   overflow-x: clip;
 }
@@ -202,14 +201,14 @@
 /* A phone held upright: the words stand a third of the way down, a little
    above the middle of the screen once the browser's bars have tucked away,
    and the balls under them take the room that leaves, up to nearly half
-   the width each, two or three abreast (Outro's sim fits them to it). At
-   15svh the words sat high, in the screen's top third. */
+   the width each (Outro's sim fits them to it). At 15svh the words sat
+   high, in the screen's top third. */
 @media (max-width: 599px) {
   .outro {
     justify-content: flex-start;
     padding-top: 30svh;
   }
   .outro__stage {
-    --ball: calc(46vw / var(--site-zoom, 1));
+    --ball: calc(48vw / var(--site-zoom, 1));
   }
 }
